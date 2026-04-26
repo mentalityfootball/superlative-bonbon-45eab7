@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#020209">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ATLAS · IA Football</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020209;--bg2:#06060F;--bg3:#0A0A1C;
+  --card:#0D0D1E;--card2:#121228;--card3:#171732;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.11);
+  --green:#00FF87;--g2:rgba(0,255,135,.08);--g3:rgba(0,255,135,.15);
+  --gold:#D4AF6E;--gd2:rgba(212,175,110,.09);
+  --blue:#5B9BFF;--bd2:rgba(91,155,255,.09);
+  --red:#FF2E4A;
+  --white:#EDEAF4;--muted:#45456A;--muted2:#60608A;--muted3:#808098;
+  --ff:'Bebas Neue',sans-serif;--fb:'Outfit',sans-serif;--fm:'JetBrains Mono',monospace;
+  --radius:14px;--radius-sm:10px;--radius-xs:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:var(--fb)}
+body{display:flex;flex-direction:column}
+
+/* TOP BAR */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;
+  background:rgba(2,2,9,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);flex-shrink:0;position:relative;
+}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--green),transparent 60%);opacity:.2}
+.tb-left{display:flex;align-items:center;gap:8px}
+.logo{font-family:var(--ff);font-size:20px;letter-spacing:3px;color:var(--green)}
+.plan-chip{
+  font-family:var(--fm);font-size:8px;padding:2px 8px;border-radius:4px;
+  letter-spacing:.6px;font-weight:600;
+}
+.plan-chip.basic{background:var(--bd2);color:var(--blue);border:1px solid rgba(91,155,255,.15)}
+.plan-chip.pro{background:var(--gd2);color:var(--gold);border:1px solid rgba(212,175,110,.15)}
+.plan-chip.elite{background:var(--g2);color:var(--green);border:1px solid rgba(0,255,135,.15)}
+.plan-chip.admin{background:rgba(255,46,74,.09);color:var(--red);border:1px solid rgba(255,46,74,.2)}
+.tb-right{display:flex;align-items:center;gap:6px}
+.usage-badge{font-family:var(--fm);font-size:8px;color:var(--muted2);background:var(--card);border:1px solid var(--border);padding:3px 8px;border-radius:4px}
+.logout-btn{
+  background:var(--card);border:1px solid var(--border2);color:var(--muted3);
+  font-size:9px;padding:5px 9px;border-radius:var(--radius-xs);cursor:pointer;
+  font-family:var(--fm);transition:all .2s;
+}
+.logout-btn:active{opacity:.7}
+
+/* CHAT AREA */
+.chat-area{flex:1;overflow-y:auto;padding:12px 14px 16px;scroll-behavior:smooth}
+.chat-area::-webkit-scrollbar{width:2px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px}
+
+/* WELCOME */
+.welcome{text-align:center;padding:28px 16px 20px}
+.welcome-logo{font-family:var(--ff);font-size:42px;letter-spacing:4px;color:var(--green);margin-bottom:4px}
+.welcome-sub{font-family:var(--fm);font-size:9px;color:var(--muted2);letter-spacing:1.5px;margin-bottom:20px}
+.welcome-plan-info{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:8px 14px;margin-bottom:20px;font-family:var(--fm);font-size:9px;color:var(--muted3);
+}
+
+/* SUGGESTIONS */
+.suggestions-title{font-family:var(--fm);font-size:8px;color:var(--muted);letter-spacing:1.5px;text-align:center;margin-bottom:10px}
+.suggestions-grid{display:flex;flex-direction:column;gap:6px}
+.suggestion{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px 14px;font-size:12px;color:var(--muted3);cursor:pointer;
+  transition:all .15s;text-align:left;line-height:1.4;
+}
+.suggestion:active{background:var(--card2);border-color:var(--border2);color:var(--white);transform:scale(.99)}
+
+/* MESSAGES */
+.msg{display:flex;gap:8px;margin-bottom:14px;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.user{flex-direction:row-reverse}
+
+.msg-bubble{
+  max-width:82%;padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.6;
+  word-wrap:break-word;white-space:pre-wrap;
+}
+.msg.user .msg-bubble{
+  background:var(--g3);border:1px solid rgba(0,255,135,.2);
+  color:var(--white);border-bottom-right-radius:4px;
+}
+.msg.ai .msg-bubble{
+  background:var(--card2);border:1px solid var(--border);
+  color:var(--white);border-bottom-left-radius:4px;
+}
+
+.msg-avatar{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;margin-top:2px;
+}
+.msg.ai .msg-avatar{background:var(--g2);border:1px solid rgba(0,255,135,.15)}
+.msg.user .msg-avatar{background:var(--card2);border:1px solid var(--border)}
+
+/* TYPING */
+.typing{display:flex;align-items:center;gap:4px;padding:8px 14px}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.4;animation:typingAnim 1.2s infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typingAnim{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
+/* COPY BUTTON */
+.msg-actions{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.copy-btn{
+  font-family:var(--fm);font-size:8px;color:var(--muted2);background:none;border:1px solid var(--border);
+  border-radius:4px;padding:3px 8px;cursor:pointer;transition:all .2s;letter-spacing:.3px;
+}
+.copy-btn:active{color:var(--green);border-color:rgba(0,255,135,.3)}
+
+/* GPT REDIRECT (BASIC) */
+.gpt-redirect{
+  background:var(--bd2);border:1px solid rgba(91,155,255,.15);border-radius:var(--radius-sm);
+  padding:12px 14px;margin-top:6px;
+}
+.gpt-redirect-title{font-family:var(--fm);font-size:8px;color:var(--blue);letter-spacing:1px;margin-bottom:8px}
+.gpt-open-btn{
+  width:100%;padding:10px;background:linear-gradient(135deg,#2A4A8A,var(--blue));
+  color:var(--white);border:none;border-radius:8px;font-family:var(--fb);
+  font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s;
+}
+.gpt-open-btn:active{opacity:.8}
+
+/* MODE INDICATOR */
+.mode-indicator{
+  display:flex;align-items:center;gap:4px;margin-top:4px;
+  font-family:var(--fm);font-size:7px;color:var(--muted);letter-spacing:.5px;
+}
+.mode-dot{width:4px;height:4px;border-radius:50%}
+.mode-dot.api{background:var(--green)}
+.mode-dot.fallback{background:var(--gold)}
+.mode-dot.local{background:var(--blue)}
+.mode-dot.error{background:var(--red)}
+
+/* UPGRADE CTA */
+.upgrade-cta{
+  background:linear-gradient(135deg,rgba(212,175,110,.08),rgba(212,175,110,.03));
+  border:1px solid rgba(212,175,110,.2);border-radius:var(--radius-sm);
+  padding:14px;margin:8px 0;text-align:center;
+}
+.uc-title{font-family:var(--ff);font-size:18px;letter-spacing:1px;color:var(--gold);margin-bottom:6px}
+.uc-sub{font-size:11px;color:var(--muted3);margin-bottom:12px}
+.uc-btn{
+  background:linear-gradient(135deg,#8A6A20,var(--gold));color:#020209;
+  border:none;border-radius:8px;padding:11px 20px;font-family:var(--fb);
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.uc-btn:active{opacity:.8}
+
+/* INPUT BAR */
+.input-bar{
+  display:flex;align-items:flex-end;gap:8px;padding:10px 12px 14px;
+  background:rgba(2,2,9,.92);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);flex-shrink:0;
+}
+.input-wrap{flex:1;position:relative}
+textarea{
+  width:100%;background:var(--card2);border:1px solid var(--border2);border-radius:12px;
+  color:var(--white);font-family:var(--fb);font-size:14px;padding:11px 14px;
+  outline:none;resize:none;max-height:120px;overflow-y:auto;line-height:1.5;
+  transition:border-color .2s;-webkit-appearance:none;
+}
+textarea:focus{border-color:rgba(0,255,135,.35)}
+textarea::placeholder{color:var(--muted)}
+textarea:disabled{opacity:.5}
+
+.send-btn{
+  width:42px;height:42px;background:var(--green);border:none;border-radius:10px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:18px;transition:all .15s;color:#020209;font-weight:bold;
+}
+.send-btn:active{transform:scale(.9);opacity:.8}
+.send-btn:disabled{background:var(--muted);cursor:not-allowed;opacity:.5;transform:none;color:var(--white)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--card3);border:1px solid var(--border2);border-radius:8px;
+  padding:10px 18px;font-size:12px;color:var(--white);font-family:var(--fm);
+  opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <div class="logo">ATLAS</div>
+    <div class="plan-chip" id="planChip">BASIC</div>
+  </div>
+  <div class="tb-right">
+    <div class="usage-badge" id="usageBadge">∞</div>
+    <button class="logout-btn" onclick="ATLASAuth.logout()">QUITTER</button>
+  </div>
+</div>
+
+<!-- CHAT AREA -->
+<div class="chat-area" id="chatArea">
+  <div class="welcome" id="welcomeScreen">
+    <div class="welcome-logo">ATLAS</div>
+    <div class="welcome-sub">INTELLIGENCE FOOTBALL IA</div>
+    <div class="welcome-plan-info" id="welcomePlanInfo">⚽ Chargement...</div>
+    <div class="suggestions-title">QUESTIONS POPULAIRES</div>
+    <div class="suggestions-grid" id="suggestionsGrid"></div>
+  </div>
+</div>
+
+<!-- INPUT BAR -->
+<div class="input-bar">
+  <div class="input-wrap">
+    <textarea id="msgInput" rows="1" placeholder="Pose ta question football..." maxlength="1000"></textarea>
+  </div>
+  <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Envoyer">→</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="ai-config.js"></script>
+<script>
+// ── STATE ──
+let currentUser = null;
+let conversationHistory = [];
+let isLoading = false;
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', () => {
+  currentUser = ATLASAuth.requireAuth(true);
+  if (!currentUser) return;
+
+  const plan = (currentUser.plan || 'basic').toLowerCase();
+  const validPlan = ['basic', 'pro', 'elite', 'admin'].includes(plan) ? plan : 'basic';
+  const effectivePlan = validPlan === 'admin' ? 'elite' : validPlan;
+
+  updatePlanUI(validPlan, effectivePlan);
+  loadSuggestions(effectivePlan);
+
+  const textarea = document.getElementById('msgInput');
+  textarea.addEventListener('input', autoResize);
+  textarea.addEventListener('keydown', handleKeydown);
+  textarea.addEventListener('focus', () => setTimeout(scrollToBottom, 300));
+});
+
+// ── UI ──
+function updatePlanUI(displayPlan, effectivePlan) {
+  const chip = document.getElementById('planChip');
+  if (chip) {
+    chip.textContent = displayPlan.toUpperCase();
+    chip.className = 'plan-chip ' + displayPlan;
+  }
+
+  const info = document.getElementById('welcomePlanInfo');
+  if (info) {
+    const ctx = AI_CONFIG.systemContext[effectivePlan] || AI_CONFIG.systemContext.basic;
+    info.textContent = '⚽ ' + ctx;
+  }
+
+  updateUsageBadge(effectivePlan);
+}
+
+function updateUsageBadge(plan) {
+  const badge = document.getElementById('usageBadge');
+  if (!badge) return;
+  const remaining = AI_USAGE.remaining(plan);
+  if (remaining === '∞') {
+    badge.textContent = '∞';
+    badge.style.color = 'var(--green)';
+  } else {
+    badge.textContent = remaining + ' restants';
+    badge.style.color = parseInt(remaining) <= 2 ? 'var(--red)' : 'var(--muted2)';
+  }
+}
+
+function loadSuggestions(plan) {
+  const grid = document.getElementById('suggestionsGrid');
+  if (!grid) return;
+  const suggs = AI_CONFIG.suggestions[plan] || AI_CONFIG.suggestions.basic;
+
+  // Sécurisé : utiliser textContent et dataset pour éviter XSS
+  grid.innerHTML = '';
+  suggs.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'suggestion';
+    div.textContent = s;
+    div.addEventListener('click', () => useSuggestion(s));
+    grid.appendChild(div);
+  });
+}
+
+function useSuggestion(text) {
+  const textarea = document.getElementById('msgInput');
+  if (!textarea) return;
+  textarea.value = text;
+  autoResize.call(textarea);
+  sendMessage();
+}
+
+// ── SEND MESSAGE ──
+async function sendMessage() {
+  const textarea = document.getElementById('msgInput');
+  const sendBtn = document.getElementById('sendBtn');
+  if (!textarea || isLoading) return;
+
+  const message = textarea.value.trim();
+  if (!message) return;
+
+  const rawPlan = (currentUser?.plan || 'basic').toLowerCase();
+  const plan = rawPlan === 'admin' ? 'elite' : (['basic', 'pro', 'elite'].includes(rawPlan) ? rawPlan : 'basic');
+
+  textarea.value = '';
+  textarea.style.height = 'auto';
+
+  const welcome = document.getElementById('welcomeScreen');
+  if (welcome) welcome.style.display = 'none';
+
+  addMessage('user', message);
+
+  isLoading = true;
+  textarea.disabled = true;
+  sendBtn.disabled = true;
+  sendBtn.textContent = '⏳';
+
+  const typingId = showTyping();
+
+  try {
+    const result = await atlasAsk(message, plan, conversationHistory);
+    removeTyping(typingId);
+
+    if (result.limited) {
+      addUpgradeCTA();
+      return;
+    }
+
+    addMessage('ai', result.response, result.mode, plan);
+
+    if (plan !== 'basic') {
+      conversationHistory.push({ role: 'user', content: message });
+      conversationHistory.push({ role: 'assistant', content: result.response });
+      const maxHistory = AI_CONFIG.limits[plan]?.historyLength || 6;
+      if (conversationHistory.length > maxHistory * 2) {
+        conversationHistory = conversationHistory.slice(-maxHistory * 2);
+      }
+    }
+
+    updateUsageBadge(plan);
+
+  } catch (err) {
+    removeTyping(typingId);
+    addMessage('ai', '⚠️ Erreur temporaire. Réessaie dans un instant.', 'error', plan);
+  } finally {
+    isLoading = false;
+    textarea.disabled = false;
+    sendBtn.disabled = false;
+    sendBtn.textContent = '→';
+    textarea.focus();
+    scrollToBottom();
+  }
+}
+
+// ── ADD MESSAGE ──
+function addMessage(role, text, mode, plan) {
+  const chatArea = document.getElementById('chatArea');
+  if (!chatArea) return;
+
+  const isUser = role === 'user';
+  const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + role;
+  wrap.id = msgId + '-wrap';
+
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = isUser ? '🧑' : '⚽';
+
+  const contentDiv = document.createElement('div');
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.id = msgId;
+  // textContent est sécurisé contre XSS — ensuite on ajoute les <br> manuellement
+  bubble.innerHTML = escapeHtml(text);
+
+  contentDiv.appendChild(bubble);
+
+  if (!isUser) {
+    // Actions
+    const actions = document.createElement('div');
+    actions.className = 'msg-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'copy-btn';
+    copyBtn.textContent = '📋 COPIER';
+    copyBtn.addEventListener('click', () => copyMessage(msgId));
+    actions.appendChild(copyBtn);
+
+    // Bouton ChatGPT pour BASIC
+    if (plan === 'basic') {
+      const gptDiv = document.createElement('div');
+      gptDiv.className = 'gpt-redirect';
+      gptDiv.innerHTML = '<div class="gpt-redirect-title">📋 COPIER DANS CHATGPT</div>';
+      const gptBtn = document.createElement('button');
+      gptBtn.className = 'gpt-open-btn';
+      gptBtn.textContent = 'Ouvrir ChatGPT avec ce prompt →';
+      gptBtn.addEventListener('click', () => openInChatGPT(msgId));
+      gptDiv.appendChild(gptBtn);
+      actions.appendChild(gptDiv);
+    }
+
+    // Mode indicator
+    if (mode && mode !== 'error') {
+      const modeEl = document.createElement('div');
+      modeEl.className = 'mode-indicator';
+      const dot = document.createElement('span');
+      dot.className = 'mode-dot ' + mode;
+      const label = document.createElement('span');
+      label.textContent = mode === 'api' ? 'Claude API' : mode === 'fallback' ? 'Mode offline' : mode === 'local' ? 'Générateur local' : '';
+      modeEl.appendChild(dot);
+      modeEl.appendChild(label);
+      actions.appendChild(modeEl);
+    }
+
+    contentDiv.appendChild(actions);
+  }
+
+  wrap.appendChild(avatar);
+  wrap.appendChild(contentDiv);
+  chatArea.appendChild(wrap);
+  scrollToBottom();
+}
+
+// ── TYPING ──
+function showTyping() {
+  const chatArea = document.getElementById('chatArea');
+  if (!chatArea) return null;
+  const id = 'typing-' + Date.now();
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ai';
+  wrap.id = id;
+  wrap.innerHTML = '<div class="msg-avatar">⚽</div><div class="msg-bubble"><div class="typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>';
+  chatArea.appendChild(wrap);
+  scrollToBottom();
+  return id;
+}
+
+function removeTyping(id) {
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// ── UPGRADE CTA ──
+function addUpgradeCTA() {
+  const chatArea = document.getElementById('chatArea');
+  if (!chatArea) return;
+  const div = document.createElement('div');
+  div.className = 'upgrade-cta';
+  div.innerHTML = `
+    <div class="uc-title">LIMITE ATTEINTE</div>
+    <div class="uc-sub">10 questions/jour en BASIC. Passez en PRO pour l'illimité.</div>
+    <button class="uc-btn" onclick="window.location.href='index.html'">PASSER AU PRO · 27€/mois →</button>
+  `;
+  chatArea.appendChild(div);
+  scrollToBottom();
+}
+
+// ── HELPERS ──
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  // Remplacer \n par <br> après l'échappement
+  return div.innerHTML.replace(/\n/g, '<br>');
+}
+
+function copyMessage(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = el.innerText || el.textContent || '';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('✓ Copié !'))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try { document.execCommand('copy'); showToast('✓ Copié !'); }
+  catch { showToast('⚠ Copie manuelle nécessaire'); }
+  document.body.removeChild(area);
+}
+
+function openInChatGPT(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = encodeURIComponent(el.innerText || el.textContent || '');
+  window.open('https://chat.openai.com/?q=' + text, '_blank', 'noopener,noreferrer');
+}
+
+function scrollToBottom() {
+  const chatArea = document.getElementById('chatArea');
+  if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function autoResize() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+}
+
+function handleKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>

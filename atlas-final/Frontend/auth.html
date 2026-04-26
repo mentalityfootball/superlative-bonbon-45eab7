@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#020209">
+<title>ATLAS · Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020209;--bg2:#06060F;
+  --card:#0D0D1E;--card2:#121228;--card3:#171732;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.11);
+  --green:#00FF87;--g2:rgba(0,255,135,.08);
+  --gold:#D4AF6E;--gd2:rgba(212,175,110,.09);
+  --blue:#5B9BFF;--bd2:rgba(91,155,255,.09);
+  --red:#FF2E4A;--rd2:rgba(255,46,74,.09);
+  --white:#EDEAF4;--muted:#45456A;--muted2:#60608A;--muted3:#808098;
+  --ff:'Bebas Neue',sans-serif;--fb:'Outfit',sans-serif;--fm:'JetBrains Mono',monospace;
+  --radius:14px;--radius-sm:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--fb)}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;min-height:100vh}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,135,.08) 0%,transparent 60%);
+}
+
+.auth-wrap{width:100%;max-width:400px;position:relative;z-index:1}
+.auth-logo{font-family:var(--ff);font-size:32px;letter-spacing:4px;color:var(--green);text-align:center;margin-bottom:4px}
+.auth-tagline{font-family:var(--fm);font-size:9px;color:var(--muted2);text-align:center;letter-spacing:1.5px;margin-bottom:32px}
+
+.plan-indicator{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:24px;padding:10px 16px;
+  background:var(--g2);border:1px solid rgba(0,255,135,.15);border-radius:var(--radius-sm);
+}
+.pi-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pi-text{font-family:var(--fm);font-size:9px;color:var(--green);letter-spacing:.8px}
+
+.auth-card{
+  background:linear-gradient(145deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 24px;margin-bottom:16px;
+}
+
+.tab-row{display:flex;gap:4px;margin-bottom:24px;background:var(--bg2);border-radius:8px;padding:3px}
+.tab{
+  flex:1;padding:8px;border:none;background:transparent;color:var(--muted2);
+  font-family:var(--fb);font-size:12px;font-weight:600;cursor:pointer;
+  border-radius:6px;transition:all .2s;
+}
+.tab.active{background:var(--card3);color:var(--white)}
+.tab:active{opacity:.7}
+
+.form-group{margin-bottom:16px}
+label{font-family:var(--fm);font-size:8px;color:var(--muted2);letter-spacing:1.5px;display:block;margin-bottom:6px;text-transform:uppercase}
+input{
+  width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-sm);
+  color:var(--white);font-family:var(--fb);font-size:14px;padding:13px 14px;
+  outline:none;transition:border-color .2s;-webkit-appearance:none;
+}
+input:focus{border-color:rgba(0,255,135,.4)}
+input::placeholder{color:var(--muted)}
+input.error{border-color:rgba(255,46,74,.4)}
+
+.plan-select-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:4px;
+}
+.plan-opt{
+  padding:10px 4px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;text-align:center;cursor:pointer;transition:all .2s;
+}
+.plan-opt.active-basic{border-color:rgba(91,155,255,.4);background:var(--bd2)}
+.plan-opt.active-pro{border-color:rgba(212,175,110,.4);background:var(--gd2)}
+.plan-opt.active-elite{border-color:rgba(0,255,135,.4);background:var(--g2)}
+.plan-opt-name{font-family:var(--ff);font-size:13px;letter-spacing:1px;display:block}
+.plan-opt-price{font-family:var(--fm);font-size:8px;color:var(--muted2);margin-top:2px;display:block}
+
+.submit-btn{
+  width:100%;padding:15px;border:none;border-radius:var(--radius-sm);cursor:pointer;
+  font-family:var(--fb);font-size:15px;font-weight:800;letter-spacing:.3px;
+  background:linear-gradient(135deg,#00CC6E,var(--green));color:#020209;
+  transition:opacity .15s,transform .1s;margin-top:8px;
+}
+.submit-btn:active{transform:scale(.98);opacity:.85}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.divider{display:flex;align-items:center;gap:10px;margin:20px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.divider span{font-family:var(--fm);font-size:9px;color:var(--muted);letter-spacing:.5px}
+
+.test-section{
+  background:var(--bd2);border:1px solid rgba(91,155,255,.15);border-radius:var(--radius-sm);
+  padding:14px;
+}
+.test-title{font-family:var(--fm);font-size:8px;color:var(--blue);letter-spacing:1.5px;margin-bottom:10px}
+.test-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.test-btn{
+  padding:10px 4px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;cursor:pointer;text-align:center;font-family:var(--fm);
+  font-size:10px;letter-spacing:.5px;transition:all .2s;color:var(--muted3);
+}
+.test-btn.g{border-color:rgba(0,255,135,.2);color:var(--green)}
+.test-btn.gd{border-color:rgba(212,175,110,.2);color:var(--gold)}
+.test-btn.b{border-color:rgba(91,155,255,.2);color:var(--blue)}
+.test-btn:active{transform:scale(.95)}
+.test-note{font-family:var(--fm);font-size:8px;color:var(--muted);margin-top:8px;text-align:center}
+
+.error-msg{
+  background:var(--rd2);border:1px solid rgba(255,46,74,.2);border-radius:8px;
+  padding:10px 12px;font-size:11px;color:var(--red);font-family:var(--fm);
+  margin-top:8px;display:none;
+}
+
+.back-link{text-align:center;margin-top:16px}
+.back-link a{font-family:var(--fm);font-size:9px;color:var(--muted2);letter-spacing:.5px;cursor:pointer;text-decoration:none}
+
+.loading-overlay{
+  position:fixed;inset:0;background:rgba(2,2,9,.92);z-index:100;
+  display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;
+}
+.loading-overlay.show{display:flex}
+.loading-spinner{
+  width:40px;height:40px;border:3px solid var(--border2);
+  border-top-color:var(--green);border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:var(--ff);font-size:18px;letter-spacing:2px;color:var(--green)}
+
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--card2);border:1px solid var(--border2);border-radius:8px;
+  padding:10px 18px;font-size:12px;color:var(--white);font-family:var(--fm);
+  opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-logo">ATLAS</div>
+  <div class="auth-tagline">⚽ INTELLIGENCE FOOTBALL IA</div>
+
+  <div class="plan-indicator" id="planIndicator" style="display:none">
+    <span class="pi-dot"></span>
+    <span class="pi-text" id="planIndicatorText">PLAN DÉTECTÉ</span>
+  </div>
+
+  <div class="auth-card">
+    <div class="tab-row">
+      <button class="tab active" id="tab-login" onclick="switchTab('login')">CONNEXION</button>
+      <button class="tab" id="tab-register" onclick="switchTab('register')">CRÉER UN COMPTE</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="form-login">
+      <div class="form-group">
+        <label>EMAIL</label>
+        <input type="email" id="login-email" placeholder="ton@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>MOT DE PASSE</label>
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="error-msg" id="login-error">Email ou mot de passe incorrect</div>
+      <button class="submit-btn" id="login-btn" onclick="handleLogin()">SE CONNECTER →</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="form-register" style="display:none">
+      <div class="form-group">
+        <label>PRÉNOM</label>
+        <input type="text" id="reg-name" placeholder="Ton prénom" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label>EMAIL</label>
+        <input type="email" id="reg-email" placeholder="ton@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>MOT DE PASSE</label>
+        <input type="password" id="reg-password" placeholder="Min. 6 caractères" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label>TON PLAN</label>
+        <div class="plan-select-row">
+          <div class="plan-opt" id="opt-basic" onclick="selectPlan('basic')">
+            <span class="plan-opt-name" style="color:var(--blue)">BASIC</span>
+            <span class="plan-opt-price">Gratuit</span>
+          </div>
+          <div class="plan-opt" id="opt-pro" onclick="selectPlan('pro')">
+            <span class="plan-opt-name" style="color:var(--gold)">PRO</span>
+            <span class="plan-opt-price">27€/mois</span>
+          </div>
+          <div class="plan-opt" id="opt-elite" onclick="selectPlan('elite')">
+            <span class="plan-opt-name" style="color:var(--green)">ELITE</span>
+            <span class="plan-opt-price">97€/mois</span>
+          </div>
+        </div>
+      </div>
+      <div class="error-msg" id="reg-error">Erreur — vérifie les champs</div>
+      <button class="submit-btn" id="reg-btn" onclick="handleRegister()">CRÉER MON COMPTE →</button>
+    </div>
+
+    <!-- DIVIDER + TEST -->
+    <div class="divider"><span>OU TESTER SANS COMPTE</span></div>
+    <div class="test-section">
+      <div class="test-title">🧪 MODE TEST IMMÉDIAT</div>
+      <div class="test-grid">
+        <div class="test-btn b" onclick="testLogin('basic')">BASIC<br>Gratuit</div>
+        <div class="test-btn gd" onclick="testLogin('pro')">PRO<br>27€</div>
+        <div class="test-btn g" onclick="testLogin('elite')">ELITE<br>97€</div>
+      </div>
+      <div class="test-note">Accès immédiat · Toutes fonctionnalités · Aucune carte</div>
+    </div>
+  </div>
+
+  <div class="back-link"><a onclick="window.location.href='index.html'">← RETOUR À L'ACCUEIL</a></div>
+</div>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">CONNEXION...</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+let selectedPlan = 'basic';
+
+window.addEventListener('DOMContentLoaded', () => {
+  // Déjà connecté → rediriger vers app
+  const user = ATLASAuth.getStoredUser();
+  if (user && user.email) {
+    window.location.href = ATLAS.routes.app;
+    return;
+  }
+
+  // Lire plan depuis URL
+  const params = new URLSearchParams(window.location.search);
+  const planParam = params.get('plan') || 'basic';
+  selectedPlan = ['basic', 'pro', 'elite'].includes(planParam) ? planParam : 'basic';
+  selectPlan(selectedPlan);
+
+  // Indicateur plan (si pro ou elite)
+  if (selectedPlan !== 'basic') {
+    document.getElementById('planIndicator').style.display = 'flex';
+    document.getElementById('planIndicatorText').textContent = 'PLAN ' + selectedPlan.toUpperCase() + ' SÉLECTIONNÉ';
+    switchTab('register');
+  }
+
+  // Touche Entrée
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const loginVisible = document.getElementById('form-login').style.display !== 'none';
+    if (loginVisible) handleLogin();
+    else handleRegister();
+  });
+});
+
+// ── TABS ──
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+  document.getElementById('form-register').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+  hideErrors();
+}
+
+function hideErrors() {
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('reg-error').style.display = 'none';
+}
+
+// ── PLAN SELECT ──
+function selectPlan(plan) {
+  selectedPlan = plan;
+  ['basic', 'pro', 'elite'].forEach(p => {
+    const el = document.getElementById('opt-' + p);
+    if (!el) return;
+    el.className = 'plan-opt';
+    if (p === plan) el.classList.add('active-' + p);
+  });
+}
+
+// ── LOGIN ──
+function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errorEl = document.getElementById('login-error');
+  const btn = document.getElementById('login-btn');
+
+  if (!email || !password) {
+    errorEl.textContent = 'Remplis tous les champs';
+    errorEl.style.display = 'block';
+    return;
+  }
+  if (!email.includes('@')) {
+    errorEl.textContent = 'Email invalide';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  showLoading();
+
+  setTimeout(() => {
+    // Credentials test
+    if (email === ATLAS.testCredentials.email && password === ATLAS.testCredentials.password) {
+      loginSuccess({ email, plan: ATLAS.testCredentials.plan, name: 'Test User', isTest: true });
+      return;
+    }
+
+    // Comptes enregistrés
+    try {
+      const accounts = JSON.parse(localStorage.getItem('atlas_accounts') || '{}');
+      if (accounts[email] && accounts[email].password === password) {
+        loginSuccess({ email, plan: accounts[email].plan, name: accounts[email].name });
+        return;
+      }
+    } catch {}
+
+    // Erreur
+    hideLoading();
+    btn.disabled = false;
+    errorEl.textContent = 'Email ou mot de passe incorrect';
+    errorEl.style.display = 'block';
+  }, 800);
+}
+
+// ── REGISTER ──
+function handleRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const errorEl = document.getElementById('reg-error');
+  const btn = document.getElementById('reg-btn');
+
+  if (!name || !email || !password) {
+    errorEl.textContent = 'Remplis tous les champs';
+    errorEl.style.display = 'block';
+    return;
+  }
+  if (!email.includes('@') || !email.includes('.')) {
+    errorEl.textContent = 'Email invalide';
+    errorEl.style.display = 'block';
+    return;
+  }
+  if (password.length < 6) {
+    errorEl.textContent = 'Mot de passe trop court (min. 6 caractères)';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  showLoading();
+
+  setTimeout(() => {
+    try {
+      const accounts = JSON.parse(localStorage.getItem('atlas_accounts') || '{}');
+      if (accounts[email]) {
+        hideLoading();
+        btn.disabled = false;
+        errorEl.textContent = 'Cet email est déjà utilisé — utilise la connexion';
+        errorEl.style.display = 'block';
+        return;
+      }
+      accounts[email] = { password, plan: selectedPlan, name, createdAt: Date.now() };
+      localStorage.setItem('atlas_accounts', JSON.stringify(accounts));
+    } catch {}
+
+    loginSuccess({ email, plan: selectedPlan, name });
+  }, 900);
+}
+
+// ── TEST LOGIN ──
+function testLogin(plan) {
+  showLoading();
+  setTimeout(() => {
+    loginSuccess({
+      email: 'test@atlas.com',
+      plan,
+      name: 'Joueur Test',
+      isTest: true
+    });
+  }, 600);
+}
+
+// ── LOGIN SUCCESS ──
+function loginSuccess(user) {
+  ATLASAuth.storeUser({ ...user, loginAt: Date.now() });
+  window.location.href = ATLAS.routes.app;
+}
+
+// ── LOADING ──
+function showLoading() {
+  document.getElementById('loadingOverlay').classList.add('show');
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('show');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+</script>
+</body>
+</html>

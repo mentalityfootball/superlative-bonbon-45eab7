@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#020209">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ATLAS · v12 · MF MENTALITY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020209;--bg2:#06060F;--bg3:#0A0A1C;
+  --card:#0D0D1E;--card2:#121228;--card3:#171732;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.11);--border3:rgba(255,255,255,.18);
+  --green:#00FF87;--g2:rgba(0,255,135,.09);--g3:rgba(0,255,135,.18);--g4:rgba(0,255,135,.04);
+  --gold:#D4AF6E;--gd2:rgba(212,175,110,.09);--gd3:rgba(212,175,110,.18);
+  --red:#FF2E4A;--rd2:rgba(255,46,74,.09);--rd3:rgba(255,46,74,.18);
+  --blue:#5B9BFF;--bd2:rgba(91,155,255,.09);--bd3:rgba(91,155,255,.18);
+  --teal:#00D8FF;--td2:rgba(0,216,255,.09);--td3:rgba(0,216,255,.18);
+  --violet:#B89BFF;--vd2:rgba(184,155,255,.09);--vd3:rgba(184,155,255,.18);
+  --orange:#FF9447;--od2:rgba(255,148,71,.09);--od3:rgba(255,148,71,.18);
+  --white:#EDEAF4;--muted:#45456A;--muted2:#60608A;--muted3:#808098;
+  --ff:'Bebas Neue',sans-serif;
+  --fb:'Outfit',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --radius:14px;--radius-sm:9px;--radius-xs:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:var(--fb)}
+body{display:flex;flex-direction:column}
+
+/* ── TOP BAR ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 15px 10px;
+  background:linear-gradient(180deg,rgba(0,255,135,.05) 0%,transparent 100%);
+  border-bottom:1px solid var(--border);flex-shrink:0;
+  position:relative;
+}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--green),transparent 60%);opacity:.25}
+.logo{display:flex;align-items:baseline;gap:4px}
+.logo-text{font-family:var(--ff);font-size:22px;letter-spacing:3px;color:var(--green)}
+.logo-text span{color:rgba(237,234,244,.3)}
+.logo-badge{font-family:var(--fm);font-size:9px;color:var(--gold);
+  background:var(--gd2);border:1px solid var(--gd3);padding:2px 6px;border-radius:4px;letter-spacing:.5px}
+.top-right{display:flex;align-items:center;gap:6px}
+.live-dot{display:flex;align-items:center;gap:4px;background:var(--g2);
+  border:1px solid rgba(0,255,135,.2);border-radius:20px;padding:3px 8px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 7px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+.live-txt{font-size:8px;color:var(--green);letter-spacing:.8px;font-family:var(--fm);font-weight:600}
+.top-btn{
+  background:var(--card2);border:1px solid var(--border2);
+  color:var(--muted3);font-size:10px;padding:5px 10px;border-radius:var(--radius-xs);cursor:pointer;
+  font-family:var(--fm);transition:all .2s;letter-spacing:.3px;white-space:nowrap;
+}
+.top-btn.set{color:var(--green);border-color:rgba(0,255,135,.3);background:var(--g2)}
+.top-btn:active{transform:scale(.9);opacity:.8}
+
+/* ── NAV PILLS ── */
+.nav-wrap{
+  padding:8px 12px 7px;flex-shrink:0;overflow-x:auto;
+  display:flex;gap:5px;scrollbar-width:none;
+  border-bottom:1px solid var(--border);background:var(--bg2);
+}
+.nav-wrap::-webkit-scrollbar{display:none}
+.nav-pill{
+  flex-shrink:0;padding:6px 13px;border-radius:20px;
+  border:1px solid var(--border);background:transparent;
+  font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;
+  transition:all .2s;white-space:nowrap;font-family:var(--fb);letter-spacing:.3px;
+}
+.nav-pill.active{background:var(--g3);border-color:rgba(0,255,135,.4);color:var(--green)}
+.nav-pill:active{transform:scale(.9)}
+
+/* ── MAIN SCROLL ── */
+.content{flex:1;overflow-y:auto;padding:11px 13px 90px;scroll-behavior:smooth}
+.content::-webkit-scrollbar{width:2px}
+.content::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.kpi-card{
+  background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--border);border-radius:var(--radius);padding:13px;
+  position:relative;overflow:hidden;cursor:pointer;transition:border-color .2s;
+}
+.kpi-card:active{opacity:.85}
+.kpi-glow{position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--radius) var(--radius) 0 0}
+.kpi-card.g .kpi-glow{background:linear-gradient(90deg,var(--green) 0%,transparent 70%)}
+.kpi-card.gold .kpi-glow{background:linear-gradient(90deg,var(--gold) 0%,transparent 70%)}
+.kpi-card.b .kpi-glow{background:linear-gradient(90deg,var(--blue) 0%,transparent 70%)}
+.kpi-card.r .kpi-glow{background:linear-gradient(90deg,var(--red) 0%,transparent 70%)}
+.kpi-label{font-size:8px;color:var(--muted3);letter-spacing:1px;margin-bottom:5px;
+  font-family:var(--fm);text-transform:uppercase}
+.kpi-val{font-family:var(--ff);font-size:24px;letter-spacing:.5px;line-height:1}
+.kpi-val.green{color:var(--green)}.kpi-val.gold{color:var(--gold)}
+.kpi-val.blue{color:var(--blue)}.kpi-val.red{color:var(--red)}
+.kpi-delta{font-size:9px;margin-top:4px;font-family:var(--fm);display:flex;align-items:center;gap:3px}
+.kpi-delta.up{color:var(--green)}.kpi-delta.dn{color:var(--red)}.kpi-delta.neu{color:var(--muted3)}
+
+/* ── SECTION TITLE ── */
+.sec-title{
+  font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--muted2);
+  margin-bottom:10px;padding-top:3px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── MODULE CARDS ── */
+.mod-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:8px;overflow:hidden;
+  transition:border-color .2s;
+}
+.mod-card.active-card{border-color:var(--border2)}
+.mod-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 14px 11px;cursor:pointer;transition:background .15s;
+  min-height:54px;
+}
+.mod-header:active{background:var(--card2)}
+.mod-left{display:flex;align-items:center;gap:10px}
+.mod-icon{font-size:18px;flex-shrink:0}
+.mod-info{display:flex;flex-direction:column;gap:3px}
+.mod-name{font-family:var(--ff);font-size:15px;letter-spacing:1px;color:var(--white);line-height:1}
+.mod-tag{
+  display:inline-block;font-size:8px;font-family:var(--fm);
+  padding:2px 7px;border-radius:4px;letter-spacing:.6px;font-weight:600;
+}
+.mod-tag.green{background:var(--g2);color:var(--green);border:1px solid rgba(0,255,135,.15)}
+.mod-tag.gold{background:var(--gd2);color:var(--gold);border:1px solid rgba(212,175,110,.15)}
+.mod-tag.blue{background:var(--bd2);color:var(--blue);border:1px solid rgba(91,155,255,.15)}
+.mod-tag.red{background:var(--rd2);color:var(--red);border:1px solid rgba(255,46,74,.15)}
+.mod-tag.teal{background:var(--td2);color:var(--teal);border:1px solid rgba(0,216,255,.15)}
+.mod-tag.violet{background:var(--vd2);color:var(--violet);border:1px solid rgba(184,155,255,.15)}
+.mod-tag.orange{background:var(--od2);color:var(--orange);border:1px solid rgba(255,148,71,.15)}
+.mod-chevron{color:var(--muted);font-size:10px;transition:transform .25s;flex-shrink:0}
+.mod-chevron.open{transform:rotate(180deg)}
+.mod-body{padding:0 14px;max-height:0;overflow:hidden;transition:max-height .38s ease,padding .25s}
+.mod-body.open{max-height:2800px;padding:4px 14px 14px}
+
+/* ── PROMPT HINTS ── */
+.hint{
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  border:1px solid var(--border);border-left:2px solid var(--green);
+  border-radius:var(--radius-sm);padding:9px 11px;margin-bottom:10px;
+}
+.hint b{display:block;font-size:8px;color:var(--green);letter-spacing:1px;
+  margin-bottom:3px;font-family:var(--fm);text-transform:uppercase}
+.hint p{font-size:10px;color:var(--muted3);line-height:1.6;font-family:var(--fm)}
+
+/* ── ACTION BUTTONS ── */
+.action-btn{
+  width:100%;padding:14px;border-radius:var(--radius-sm);border:none;cursor:pointer;
+  font-family:var(--fb);font-size:14px;font-weight:700;letter-spacing:.3px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .18s;position:relative;overflow:hidden;
+}
+.action-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.07);opacity:0;transition:opacity .15s}
+.action-btn:active::after{opacity:1}
+.action-btn.green{background:var(--green);color:#020209;box-shadow:0 4px 20px rgba(0,255,135,.25)}
+.action-btn.gold{background:var(--gold);color:#020209;box-shadow:0 4px 20px rgba(212,175,110,.25)}
+.action-btn.blue{background:var(--blue);color:#fff;box-shadow:0 4px 20px rgba(91,155,255,.25)}
+.action-btn.red{background:var(--red);color:#fff;box-shadow:0 4px 20px rgba(255,46,74,.25)}
+.action-btn.teal{background:var(--teal);color:#020209;box-shadow:0 4px 20px rgba(0,216,255,.25)}
+.action-btn.violet{background:var(--violet);color:#020209;box-shadow:0 4px 20px rgba(184,155,255,.25)}
+.action-btn.orange{background:var(--orange);color:#020209;box-shadow:0 4px 20px rgba(255,148,71,.25)}
+.action-btn.ghost{background:var(--card2);color:var(--white);border:1px solid var(--border2)}
+.action-btn:active{transform:scale(.97)}
+.action-btn:disabled{opacity:.28;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ── TOGGLE BUTTONS ── */
+.toggle-row{display:flex;gap:6px;margin-bottom:10px}
+.toggle-btn{
+  flex:1;padding:9px 5px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--card2);color:var(--muted2);cursor:pointer;
+  font-family:var(--fb);font-size:11px;font-weight:600;transition:all .2s;
+  text-align:center;letter-spacing:.2px;
+}
+.toggle-btn.active-fr{background:var(--td2);border-color:rgba(0,216,255,.3);color:var(--teal)}
+.toggle-btn.active-en{background:var(--bd2);border-color:rgba(91,155,255,.3);color:var(--blue)}
+.toggle-btn.active-es{background:var(--gd2);border-color:rgba(212,175,110,.3);color:var(--gold)}
+.toggle-btn.active-g{background:var(--g2);border-color:rgba(0,255,135,.3);color:var(--green)}
+.toggle-btn.active-b{background:var(--bd2);border-color:rgba(91,155,255,.3);color:var(--blue)}
+.toggle-btn.active-gold{background:var(--gd2);border-color:rgba(212,175,110,.3);color:var(--gold)}
+.toggle-btn.active-r{background:var(--rd2);border-color:rgba(255,46,74,.3);color:var(--red)}
+.toggle-btn:active{transform:scale(.92)}
+
+/* ── PROSPECT BUTTONS ── */
+.prospect-btn{
+  flex:1;padding:10px 4px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--card2);color:var(--muted2);cursor:pointer;
+  font-size:9px;font-weight:700;font-family:var(--fm);letter-spacing:.4px;
+  transition:all .2s;text-align:center;line-height:1.8;
+}
+.prospect-btn.active{background:var(--g2);border-color:rgba(0,255,135,.35);color:var(--green)}
+.prospect-btn:active{transform:scale(.92)}
+
+/* ── AI OUTPUT ── */
+.ai-output{
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  border:1px solid rgba(0,255,135,.1);
+  border-radius:var(--radius-sm);padding:12px;margin-top:10px;display:none;
+}
+.ai-output.visible{display:block}
+.ai-out-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.ai-out-label{font-size:8px;color:var(--green);font-family:var(--fm);letter-spacing:.8px}
+.ai-out-body{font-size:11.5px;line-height:1.82;color:var(--white);white-space:pre-wrap;font-family:var(--fb)}
+.thinking{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted3);font-family:var(--fm)}
+.thinking-dots span{animation:blink 1.3s infinite;display:inline-block;color:var(--green)}
+.thinking-dots span:nth-child(2){animation-delay:.2s}
+.thinking-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.1}40%{opacity:1}}
+
+/* ── COPY BUTTON ── */
+.copy-btn{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted3);font-size:9px;padding:4px 10px;border-radius:var(--radius-xs);
+  cursor:pointer;font-family:var(--fm);transition:all .2s;letter-spacing:.3px;
+}
+.copy-btn:active{background:var(--g2);color:var(--green);border-color:rgba(0,255,135,.3)}
+
+/* ── INPUTS ── */
+.custom-input{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:11px;color:var(--white);
+  font-family:var(--fb);font-size:13px;resize:vertical;min-height:80px;
+  outline:none;transition:border .2s;
+}
+.custom-input:focus{border-color:rgba(0,255,135,.3);background:var(--bg3)}
+.custom-input::placeholder{color:var(--muted)}
+.text-input{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:11px;color:var(--white);
+  font-family:var(--fb);font-size:13px;outline:none;transition:border .2s;min-height:48px;
+}
+.text-input:focus{border-color:rgba(0,255,135,.3);background:var(--bg3)}
+.text-input::placeholder{color:var(--muted)}
+
+/* ── OFFER CARDS ── */
+.offer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:13px}
+.offer-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:12px 8px;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.offer-top{height:3px;position:absolute;top:0;left:0;right:0;border-radius:var(--radius) var(--radius) 0 0}
+.offer-card.found .offer-top{background:linear-gradient(90deg,var(--blue),rgba(91,155,255,.3))}
+.offer-card.sup .offer-top{background:linear-gradient(90deg,var(--gold),rgba(212,175,110,.3))}
+.offer-card.elit .offer-top{background:linear-gradient(90deg,var(--green),rgba(0,255,135,.3))}
+.offer-card:active{transform:scale(.95)}
+.offer-card.sel{border-color:rgba(0,255,135,.4);background:var(--g2)}
+.offer-name{font-family:var(--ff);font-size:12px;letter-spacing:1.5px;color:var(--white);margin-bottom:5px;margin-top:4px}
+.offer-price{font-family:var(--ff);font-size:20px;line-height:1}
+.offer-card.found .offer-price{color:var(--blue)}
+.offer-card.sup .offer-price{color:var(--gold)}
+.offer-card.elit .offer-price{color:var(--green)}
+.offer-old{font-size:9px;color:var(--muted);text-decoration:line-through;margin-bottom:3px;font-family:var(--fm)}
+.offer-tag-sm{font-size:7.5px;font-family:var(--fm);color:var(--muted2);letter-spacing:.5px;margin-top:3px}
+
+/* ── HOOK GRID ── */
+.hook-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.hook-cat{
+  padding:11px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--card2);color:var(--muted2);cursor:pointer;
+  font-size:10px;font-weight:700;font-family:var(--fb);
+  text-align:center;transition:all .2s;
+}
+.hook-cat span{display:block;font-size:17px;margin-bottom:4px}
+.hook-cat.active{border-color:rgba(0,255,135,.35);background:var(--g2);color:var(--green)}
+.hook-cat:active{transform:scale(.93)}
+
+/* ── MINI BANNER ── */
+.mini-banner{
+  background:var(--g2);border:1px solid rgba(0,255,135,.15);border-left:2px solid var(--green);
+  border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:10px;
+  font-size:10px;color:var(--green);font-family:var(--fm);letter-spacing:.3px;
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  display:flex;flex-shrink:0;
+  border-top:1px solid var(--border);background:var(--bg2);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+.bnav-btn{
+  flex:1;padding:9px 2px 8px;display:flex;flex-direction:column;
+  align-items:center;gap:2px;cursor:pointer;
+  border:none;background:transparent;color:var(--muted);
+  font-size:7px;letter-spacing:.5px;font-family:var(--fm);transition:all .2s;
+  font-weight:600;
+}
+.bnav-btn.active{color:var(--green)}
+.bnav-btn.active .bnav-icon{filter:drop-shadow(0 0 6px var(--green))}
+.bnav-btn:active{transform:scale(.85)}
+.bnav-icon{font-size:16px;transition:filter .2s}
+
+/* ── SCORE BADGES ── */
+.score-row{display:flex;gap:7px;margin-top:10px}
+.score-badge{flex:1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px;text-align:center}
+.score-badge-label{font-size:8px;color:var(--muted3);font-family:var(--fm);letter-spacing:.3px;margin-bottom:4px}
+.score-badge-val{font-family:var(--ff);font-size:20px}
+
+/* ── MODAL ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(2,2,9,.96);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;z-index:100;opacity:0;pointer-events:none;transition:opacity .25s;
+  backdrop-filter:blur(6px);
+}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{
+  background:var(--card);border:1px solid rgba(0,255,135,.2);
+  border-radius:var(--radius);padding:22px;width:100%;max-width:370px;
+  box-shadow:0 24px 80px rgba(0,0,0,.8);
+}
+.modal-title{font-family:var(--ff);font-size:20px;color:var(--green);margin-bottom:4px;letter-spacing:1.5px}
+.modal-sub{font-size:11px;color:var(--muted2);margin-bottom:16px;line-height:1.6}
+.modal-input{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px;color:var(--white);font-family:var(--fm);
+  font-size:12px;outline:none;margin-bottom:10px;transition:border .2s;
+}
+.modal-input:focus{border-color:rgba(0,255,135,.3)}
+.modal-label{font-size:9px;color:var(--muted3);font-family:var(--fm);margin-bottom:7px;display:block;letter-spacing:.8px;text-transform:uppercase}
+.modal-row{display:flex;gap:8px}
+.modal-btn{
+  flex:1;padding:11px;border-radius:var(--radius-sm);border:none;cursor:pointer;
+  font-family:var(--fb);font-size:13px;font-weight:700;transition:all .2s;
+}
+.modal-btn.confirm{background:var(--green);color:#020209}
+.modal-btn.cancel{background:var(--card2);color:var(--muted2);border:1px solid var(--border)}
+.modal-btn:active{transform:scale(.95)}
+.modal-note{font-size:9px;color:var(--muted);margin-top:11px;font-family:var(--fm);line-height:1.65}
+.model-row{display:flex;gap:7px;margin-bottom:13px}
+.model-opt{
+  flex:1;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--card2);color:var(--muted2);cursor:pointer;
+  font-size:10px;font-family:var(--fm);text-align:center;transition:all .2s;
+}
+.model-opt.active{background:var(--g2);border-color:rgba(0,255,135,.35);color:var(--green)}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:75px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--green);color:#020209;
+  padding:7px 16px;border-radius:20px;font-size:11px;font-weight:700;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:200;font-family:var(--fb);
+  box-shadow:0 4px 20px rgba(0,255,135,.4);white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MISC ── */
+.divider{height:1px;background:var(--border);margin:10px 0}
+.gap8{height:8px}.gap12{height:12px}
+::-webkit-scrollbar{width:2px;height:2px}
+::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px}
+
+/* ── SYS INFO TABLE ── */
+.sys-table{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:9px}
+.sys-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)}
+.sys-row:last-child{border-bottom:none}
+.sys-key{font-size:9px;color:var(--muted3);font-family:var(--fm);letter-spacing:.8px;text-transform:uppercase}
+.sys-val{font-size:10px;font-family:var(--fm)}
+
+/* ── CHECKLIST ── */
+.checklist-item{
+  display:flex;align-items:center;gap:10px;padding:12px;
+  background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);
+  margin-bottom:6px;cursor:pointer;transition:all .2s;
+}
+.checklist-item.done{opacity:.5;background:var(--g2);border-color:rgba(0,255,135,.2)}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;font-size:11px}
+.checklist-item.done .check-box{background:var(--green);border-color:var(--green);color:#020209}
+.check-label{font-size:12px;font-weight:600;flex:1}
+.check-sub{font-size:9px;color:var(--muted3);font-family:var(--fm)}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-text">ATL<span>AS</span></div>
+    <div class="logo-badge">v12</div>
+  </div>
+  <div class="top-right">
+    <div class="live-dot"><div class="dot"></div><div class="live-txt">LIVE</div></div>
+    <button class="top-btn" id="modelBtn" onclick="cycleModel()">⚡ SONNET</button>
+    <button class="top-btn" id="apiBtn" onclick="openModal()">⚙ API</button>
+  </div>
+</div>
+
+<!-- NAV PILLS -->
+<div class="nav-wrap" id="navWrap">
+  <button class="nav-pill active" onclick="setTab('dashboard')">⚡ Dash</button>
+  <button class="nav-pill" onclick="setTab('content')">🎬 Content</button>
+  <button class="nav-pill" onclick="setTab('hooks')">🔥 Hooks</button>
+  <button class="nav-pill" onclick="setTab('sales')">💰 Sales</button>
+  <button class="nav-pill" onclick="setTab('offres')">🏆 Offres</button>
+  <button class="nav-pill" onclick="setTab('plan')">📋 Plan</button>
+  <button class="nav-pill" onclick="setTab('sys')">⚙ Sys</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="mainContent">
+
+<!-- ══ DASHBOARD ══ -->
+<div id="tab-dashboard">
+  <div class="kpi-grid">
+    <div class="kpi-card g">
+      <div class="kpi-glow"></div>
+      <div class="kpi-label">MRR TOTAL</div>
+      <div class="kpi-val green">8 430€</div>
+      <div class="kpi-delta up">↑ +18.4% ce mois</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-glow"></div>
+      <div class="kpi-label">USERS ACTIFS</div>
+      <div class="kpi-val gold">247</div>
+      <div class="kpi-delta up">↑ +31 nouveaux</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-glow"></div>
+      <div class="kpi-label">SESSIONS IA</div>
+      <div class="kpi-val blue">90</div>
+      <div class="kpi-delta neu">aujourd'hui</div>
+    </div>
+    <div class="kpi-card r">
+      <div class="kpi-glow"></div>
+      <div class="kpi-label">CONVERSION</div>
+      <div class="kpi-val red">3.2%</div>
+      <div class="kpi-delta dn">↓ -0.4% semaine</div>
+    </div>
+  </div>
+
+  <div class="sec-title">CONTRÔLE RAPIDE</div>
+
+  <!-- MOBILE MASTER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('mmc')">
+      <div class="mod-left">
+        <span class="mod-icon">📱</span>
+        <div class="mod-info">
+          <div class="mod-name">MOBILE MASTER</div>
+          <span class="mod-tag green">CONTROL</span>
+        </div>
+      </div>
+      <div class="mod-chevron open" id="chev-mmc">▼</div>
+    </div>
+    <div class="mod-body open" id="body-mmc">
+      <div class="hint"><b>Status · Priority · Next Step</b><p>Rapport complet du business. Court, actionnable, mobile.</p></div>
+      <button class="action-btn green" onclick="runModule('mmc',`Génère un rapport STATUS complet pour MF Mentalité Footballeur.\n\nFORMAT:\n[STATUS]\n• Revenue: ...\n• Content: ...\n• Progress: ...\n\n[PRIORITY TODAY]\n1. ...\n2. ...\n3. ...\n\n[NEXT STEP]\n→ ...\n\nRègle: réponse courte, mobile, actions concrètes uniquement.`)">⚡ LANCER CONTRÔLE</button>
+      <div class="ai-output" id="out-mmc">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · MOBILE CONTROL</span><button class="copy-btn" onclick="copyOut('txt-mmc')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-mmc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTION -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('qae')">
+      <div class="mod-left">
+        <span class="mod-icon">⚡</span>
+        <div class="mod-info">
+          <div class="mod-name">QUICK ACTION</div>
+          <span class="mod-tag gold">INSTANT</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-qae">▼</div>
+    </div>
+    <div class="mod-body" id="body-qae">
+      <div class="hint"><b>Do This Now</b><p>Actions pures. Zéro explication. Impact maximal maintenant.</p></div>
+      <button class="action-btn gold" onclick="runModule('qae',`Dis exactement quoi faire MAINTENANT pour MF Mentalité Footballeur.\n\nFORMAT:\n[DO THIS NOW]\n1. ...\n2. ...\n3. ...\n\n[TIME NEEDED]\n→ X minutes\n\n[EXPECTED RESULT]\n→ ...\n\nRègle: ultra court, zéro explication, action pure.`)">⚡ ACTIONS IMMÉDIATES</button>
+      <div class="ai-output" id="out-qae">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · QUICK ACTION</span><button class="copy-btn" onclick="copyOut('txt-qae')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-qae"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DECISION MAKER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('dec')">
+      <div class="mod-left">
+        <span class="mod-icon">🧠</span>
+        <div class="mod-info">
+          <div class="mod-name">DECISION MAKER</div>
+          <span class="mod-tag blue">FAST</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-dec">▼</div>
+    </div>
+    <div class="mod-body" id="body-dec">
+      <div class="hint"><b>Décision Rapide</b><p>La meilleure décision sans hésitation. Focus impact maximal.</p></div>
+      <input type="text" class="text-input" id="dec-input" placeholder="Quelle décision tu dois prendre ?" style="margin-bottom:10px">
+      <button class="action-btn blue" onclick="runDecision()">🧠 DÉCIDER MAINTENANT</button>
+      <div class="ai-output" id="out-dec">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · DECISION</span><button class="copy-btn" onclick="copyOut('txt-dec')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-dec"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTENT ══ -->
+<div id="tab-content" style="display:none">
+  <div class="sec-title">VIDEO FACTORY · 6 VIDÉOS</div>
+
+  <!-- VIDEO FACTORY -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('vf')">
+      <div class="mod-left">
+        <span class="mod-icon">🎬</span>
+        <div class="mod-info">
+          <div class="mod-name">VIDEO FACTORY</div>
+          <span class="mod-tag green">MULTILINGUAL</span>
+        </div>
+      </div>
+      <div class="mod-chevron open" id="chev-vf">▼</div>
+    </div>
+    <div class="mod-body open" id="body-vf">
+      <div class="hint"><b>6 Vidéos Complètes · Hook + Script + CTA</b><p>Sélectionne la langue. Entre le thème. Génère 6 scripts prêts à filmer.</p></div>
+      <div class="toggle-row">
+        <button class="toggle-btn active-fr" id="lang-fr" onclick="selectLang('fr')">🇫🇷 FR</button>
+        <button class="toggle-btn" id="lang-en" onclick="selectLang('en')">🇬🇧 EN</button>
+        <button class="toggle-btn" id="lang-es" onclick="selectLang('es')">🇪🇸 ES</button>
+      </div>
+      <input type="text" class="text-input" id="vf-theme" placeholder="Thème (ex: mentalité, pressing, vitesse...)" style="margin-bottom:10px">
+      <button class="action-btn green" id="vf-btn" onclick="runVideoFactory()">🎬 GÉNÉRER 6 VIDÉOS</button>
+      <div class="ai-output" id="out-vf">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · VIDEO FACTORY</span><button class="copy-btn" onclick="copyOut('txt-vf')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-vf"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY FLASH -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('sf')">
+      <div class="mod-left">
+        <span class="mod-icon">📲</span>
+        <div class="mod-info">
+          <div class="mod-name">STORY FLASH</div>
+          <span class="mod-tag teal">STORIES</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-sf">▼</div>
+    </div>
+    <div class="mod-body" id="body-sf">
+      <div class="hint"><b>Séquence Story · 5 Slides</b><p>Story Instagram/TikTok complète pour vendre. Chaque slide prête à créer.</p></div>
+      <div class="toggle-row">
+        <button class="toggle-btn active-g" id="sf-off-f" onclick="selectSFOffer('FOUNDATION','47')">FOUND.</button>
+        <button class="toggle-btn" id="sf-off-s" onclick="selectSFOffer('SUPREME','98')">SUPREME</button>
+        <button class="toggle-btn" id="sf-off-e" onclick="selectSFOffer('ELITE','297')">ELITE</button>
+      </div>
+      <button class="action-btn teal" id="sf-btn" onclick="runStoryFlash()">📲 GÉNÉRER STORY</button>
+      <div class="ai-output" id="out-sf">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · STORY FLASH</span><button class="copy-btn" onclick="copyOut('txt-sf')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-sf"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPTIONS + HASHTAGS -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('cap')">
+      <div class="mod-left">
+        <span class="mod-icon">✍️</span>
+        <div class="mod-info">
+          <div class="mod-name">CAPTIONS + HASHTAGS</div>
+          <span class="mod-tag gold">CONVERSION</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-cap">▼</div>
+    </div>
+    <div class="mod-body" id="body-cap">
+      <div class="hint"><b>Captions FR/EN/ES + Hashtags</b><p>Captions qui engagent et vendent. 12 hashtags par langue. Réponses commentaires incluses.</p></div>
+      <input type="text" class="text-input" id="cap-theme" placeholder="Thème de la vidéo..." style="margin-bottom:10px">
+      <button class="action-btn gold" onclick="runCaptions()">✍️ GÉNÉRER CAPTIONS</button>
+      <div class="ai-output" id="out-cap">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · CAPTIONS</span><button class="copy-btn" onclick="copyOut('txt-cap')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-cap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT OPTIMIZER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('opt')">
+      <div class="mod-left">
+        <span class="mod-icon">⚡</span>
+        <div class="mod-info">
+          <div class="mod-name">CONTENT OPTIMIZER</div>
+          <span class="mod-tag violet">AMÉLIORER</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-opt">▼</div>
+    </div>
+    <div class="mod-body" id="body-opt">
+      <div class="hint"><b>Améliorer un Contenu Existant</b><p>Colle ton script, caption ou texte. ATLAS le rend plus viral, plus vendeur, plus simple.</p></div>
+      <textarea class="custom-input" id="opt-input" placeholder="Colle ici ton hook, script, caption ou texte à améliorer..."></textarea>
+      <div class="gap8"></div>
+      <button class="action-btn violet" id="opt-btn" onclick="runOptimizer()">⚡ OPTIMISER</button>
+      <div class="ai-output" id="out-opt">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · OPTIMIZER</span><button class="copy-btn" onclick="copyOut('txt-opt')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-opt"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROWTH ENGINE -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('grw')">
+      <div class="mod-left">
+        <span class="mod-icon">📈</span>
+        <div class="mod-info">
+          <div class="mod-name">GROWTH ENGINE</div>
+          <span class="mod-tag gold">GROW</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-grw">▼</div>
+    </div>
+    <div class="mod-body" id="body-grw">
+      <div class="hint"><b>Croissance Rapide</b><p>Actions simples. Trafic + conversion + revenus. Exécution immédiate.</p></div>
+      <button class="action-btn gold" onclick="runModule('grw',`SYSTEM: GROWTH_ENGINE\n\nBusiness: MF Mentalité Footballeur (coaching football IA, TikTok, Instagram)\n\nFORMAT:\n[GROWTH ACTION]\n→ ...\n\n[CONTENT IDEA]\n→ ...\n\n[CTA]\n→ ...\n\n[EXPECTED RESULT]\n→ ...\n\nRègle: idées simples, exécution rapide, contenu mobile.`)">📈 BOOST CROISSANCE</button>
+      <div class="ai-output" id="out-grw">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · GROWTH</span><button class="copy-btn" onclick="copyOut('txt-grw')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-grw"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOOKS ══ -->
+<div id="tab-hooks" style="display:none">
+  <div class="sec-title">HOOK GENERATOR · CATÉGORIE</div>
+  <div class="mini-banner">🔥 Un bon hook = 70% du succès. Choisis ta catégorie.</div>
+
+  <div class="hook-grid">
+    <div class="hook-cat active" id="hc-peur" onclick="selectHookCat('peur')"><span>😰</span>PEUR</div>
+    <div class="hook-cat" id="hc-ego" onclick="selectHookCat('ego')"><span>🏆</span>EGO</div>
+    <div class="hook-cat" id="hc-amb" onclick="selectHookCat('ambition')"><span>🚀</span>AMBITION</div>
+    <div class="hook-cat" id="hc-cur" onclick="selectHookCat('curiosité')"><span>🤔</span>CURIOSITÉ</div>
+  </div>
+
+  <!-- HOOK GENERATOR -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('hg')">
+      <div class="mod-left">
+        <span class="mod-icon">🔥</span>
+        <div class="mod-info">
+          <div class="mod-name">HOOK GENERATOR</div>
+          <span class="mod-tag red">VIRAL</span>
+        </div>
+      </div>
+      <div class="mod-chevron open" id="chev-hg">▼</div>
+    </div>
+    <div class="mod-body open" id="body-hg">
+      <div class="hint"><b>10 Hooks Prêts à Utiliser</b><p>Par catégorie. Par langue. Prêts à filmer ou poster.</p></div>
+      <div class="toggle-row" style="margin-bottom:10px">
+        <button class="toggle-btn active-fr" id="hl-fr" onclick="selectHookLang('fr')">🇫🇷 FR</button>
+        <button class="toggle-btn" id="hl-en" onclick="selectHookLang('en')">🇬🇧 EN</button>
+        <button class="toggle-btn" id="hl-es" onclick="selectHookLang('es')">🇪🇸 ES</button>
+      </div>
+      <input type="text" class="text-input" id="hg-theme" placeholder="Thème précis (ex: vitesse, pressing, mental...)" style="margin-bottom:10px">
+      <button class="action-btn red" id="hg-btn" onclick="runHookGen()">🔥 GÉNÉRER 10 HOOKS</button>
+      <div class="ai-output" id="out-hg">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · HOOK GEN</span><button class="copy-btn" onclick="copyOut('txt-hg')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-hg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIRAL REWRITER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('vr')">
+      <div class="mod-left">
+        <span class="mod-icon">🔁</span>
+        <div class="mod-info">
+          <div class="mod-name">VIRAL REWRITER</div>
+          <span class="mod-tag orange">REWRITE</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-vr">▼</div>
+    </div>
+    <div class="mod-body" id="body-vr">
+      <div class="hint"><b>Réécrire un Hook Faible</b><p>Donne ton hook actuel. ATLAS génère 5 versions plus virales.</p></div>
+      <textarea class="custom-input" id="vr-input" placeholder="Colle ton hook actuel ici...&#10;Ex: 'La mentalité c'est important pour les footballeurs'" style="min-height:70px"></textarea>
+      <div class="gap8"></div>
+      <button class="action-btn orange" id="vr-btn" onclick="runViralRewriter()">🔁 RÉÉCRIRE EN VIRAL</button>
+      <div class="ai-output" id="out-vr">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · VIRAL REWRITER</span><button class="copy-btn" onclick="copyOut('txt-vr')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-vr"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A/B TEST HOOKS -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('abt')">
+      <div class="mod-left">
+        <span class="mod-icon">🧪</span>
+        <div class="mod-info">
+          <div class="mod-name">A/B TEST HOOKS</div>
+          <span class="mod-tag blue">TEST</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-abt">▼</div>
+    </div>
+    <div class="mod-body" id="body-abt">
+      <div class="hint"><b>Tester 2 Hooks</b><p>Compare deux hooks. ATLAS prédit lequel performe le mieux et explique pourquoi.</p></div>
+      <input type="text" class="text-input" id="abt-a" placeholder="Hook A..." style="margin-bottom:7px">
+      <input type="text" class="text-input" id="abt-b" placeholder="Hook B..." style="margin-bottom:10px">
+      <button class="action-btn blue" id="abt-btn" onclick="runABTest()">🧪 ANALYSER LES 2 HOOKS</button>
+      <div class="ai-output" id="out-abt">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · A/B TEST</span><button class="copy-btn" onclick="copyOut('txt-abt')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-abt"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SALES ══ -->
+<div id="tab-sales" style="display:none">
+  <div class="sec-title">SALES ENGINE</div>
+
+  <!-- FAST CASH -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('fc')">
+      <div class="mod-left">
+        <span class="mod-icon">💵</span>
+        <div class="mod-info">
+          <div class="mod-name">FAST CASH</div>
+          <span class="mod-tag red">AUJOURD'HUI</span>
+        </div>
+      </div>
+      <div class="mod-chevron open" id="chev-fc">▼</div>
+    </div>
+    <div class="mod-body open" id="body-fc">
+      <div class="hint"><b>Vendre dans les 2H</b><p>3 actions exactes avec scripts prêts à copier-coller pour vendre maintenant.</p></div>
+      <button class="action-btn red" onclick="runFastCash()">💵 GÉNÉRER FAST CASH</button>
+      <div class="ai-output" id="out-fc">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · FAST CASH</span><button class="copy-btn" onclick="copyOut('txt-fc')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-fc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DM CLOSER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('dm')">
+      <div class="mod-left">
+        <span class="mod-icon">💬</span>
+        <div class="mod-info">
+          <div class="mod-name">DM CLOSER</div>
+          <span class="mod-tag gold">CLOSING</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-dm">▼</div>
+    </div>
+    <div class="mod-body" id="body-dm">
+      <div class="hint"><b>Flow DM 5 Étapes</b><p>Sélectionne le type de prospect. Génère le script de closing complet.</p></div>
+      <div class="toggle-row">
+        <button class="prospect-btn" id="p-deb" onclick="selectProspect('debutant')">DÉBUTANT<br><span style="color:var(--blue);font-size:8px">→ FOUND.</span></button>
+        <button class="prospect-btn" id="p-mot" onclick="selectProspect('motivé')">MOTIVÉ<br><span style="color:var(--gold);font-size:8px">→ SUPREME</span></button>
+        <button class="prospect-btn" id="p-det" onclick="selectProspect('déterminé')">DÉTERMINÉ<br><span style="color:var(--green);font-size:8px">→ ELITE</span></button>
+      </div>
+      <button class="action-btn gold" onclick="runDMCloser()">💬 GÉNÉRER FLOW DM</button>
+      <div class="ai-output" id="out-dm">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · DM CLOSER</span><button class="copy-btn" onclick="copyOut('txt-dm')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-dm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPSELL MACHINE -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('ups')">
+      <div class="mod-left">
+        <span class="mod-icon">⬆️</span>
+        <div class="mod-info">
+          <div class="mod-name">UPSELL MACHINE</div>
+          <span class="mod-tag violet">UPGRADE</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-ups">▼</div>
+    </div>
+    <div class="mod-body" id="body-ups">
+      <div class="hint"><b>Monter en Gamme</b><p>Convertir un client FOUNDATION en SUPREME ou ELITE. Script DM complet inclus.</p></div>
+      <div class="toggle-row">
+        <button class="toggle-btn active-g" id="ups-from-f" onclick="selectUpsell('FOUNDATION','47','SUPREME','98')">FOUND. → SUP.</button>
+        <button class="toggle-btn" id="ups-from-s" onclick="selectUpsell('SUPREME','98','ELITE','297')">SUP. → ELITE</button>
+      </div>
+      <button class="action-btn violet" id="ups-btn" onclick="runUpsell()">⬆️ GÉNÉRER UPSELL</button>
+      <div class="ai-output" id="out-ups">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · UPSELL</span><button class="copy-btn" onclick="copyOut('txt-ups')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-ups"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALES BOOSTER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('sb')">
+      <div class="mod-left">
+        <span class="mod-icon">💰</span>
+        <div class="mod-info">
+          <div class="mod-name">SALES BOOSTER</div>
+          <span class="mod-tag gold">VENTES</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-sb">▼</div>
+    </div>
+    <div class="mod-body" id="body-sb">
+      <div class="hint"><b>Augmenter les Ventes</b><p>CTA direct. Urgence. Focus closing. Résultat immédiat.</p></div>
+      <button class="action-btn gold" onclick="runModule('sb',`SYSTEM: SALES_BOOSTER\n\nBusiness: MF Mentalité Footballeur\nOffres: FOUNDATION 47€ | SUPREME 98€ | ELITE 297€\n\nFORMAT:\n[SALES ACTION]\n→ ...\n\n[CTA EXACT]\n→ ...\n\n[URGENCE]\n→ ...\n\n[EXPECTED RESULT]\n→ ...\n\nRègle: direct, simple, focus closing.`)">💰 BOOST VENTES</button>
+      <div class="ai-output" id="out-sb">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · SALES</span><button class="copy-btn" onclick="copyOut('txt-sb')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-sb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW OPTIMIZER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('fo')">
+      <div class="mod-left">
+        <span class="mod-icon">🔗</span>
+        <div class="mod-info">
+          <div class="mod-name">FLOW OPTIMIZER</div>
+          <span class="mod-tag blue">UX</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-fo">▼</div>
+    </div>
+    <div class="mod-body" id="body-fo">
+      <div class="hint"><b>Supprimer les Frictions</b><p>Améliore le parcours. De la découverte à l'achat en moins de clics.</p></div>
+      <button class="action-btn blue" onclick="runModule('fo',`SYSTEM: FLOW_OPTIMIZER\n\nBusiness: MF Mentalité Footballeur\nParcours: découverte → bio → offre → achat\n\nFORMAT:\n[CURRENT FRICTION]\n→ ...\n\n[FIX]\n→ ...\n\n[BETTER FLOW]\n→ ...\n\n[IMPACT]\n→ ...\n\nRègle: simple, supprime les frictions, augmente le taux de conversion.`)">🔗 OPTIMISER FLOW</button>
+      <div class="ai-output" id="out-fo">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · FLOW</span><button class="copy-btn" onclick="copyOut('txt-fo')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-fo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OFFRES ══ -->
+<div id="tab-offres" style="display:none">
+  <div class="sec-title">3 OFFRES · PITCHES</div>
+
+  <div class="offer-grid">
+    <div class="offer-card found" onclick="runOfferPitch('FOUNDATION','47','débutants / volume','27')">
+      <div class="offer-top"></div>
+      <div class="offer-name">FOUND.</div>
+      <div class="offer-old">27€</div>
+      <div class="offer-price">47€</div>
+      <div class="offer-tag-sm">DÉBUTANTS</div>
+    </div>
+    <div class="offer-card sup" onclick="runOfferPitch('SUPREME','98','transformation complète','48')">
+      <div class="offer-top"></div>
+      <div class="offer-name">SUPREME</div>
+      <div class="offer-old">48€</div>
+      <div class="offer-price">98€</div>
+      <div class="offer-tag-sm">TRANSFORM.</div>
+    </div>
+    <div class="offer-card elit" onclick="runOfferPitch('ELITE','297','premium / coaching','147')">
+      <div class="offer-top"></div>
+      <div class="offer-name">ELITE</div>
+      <div class="offer-old">147€</div>
+      <div class="offer-price">297€</div>
+      <div class="offer-tag-sm">COACHING</div>
+    </div>
+  </div>
+  <div style="font-size:9px;color:var(--muted2);font-family:var(--fm);text-align:center;margin-bottom:13px;letter-spacing:.5px">↑ APPUIE SUR UNE OFFRE POUR GÉNÉRER SON PITCH</div>
+
+  <!-- OFFER PITCH OUTPUT -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('op')">
+      <div class="mod-left">
+        <span class="mod-icon">🏆</span>
+        <div class="mod-info">
+          <div class="mod-name">OFFER PITCH</div>
+          <span class="mod-tag gold">PITCH</span>
+        </div>
+      </div>
+      <div class="mod-chevron open" id="chev-op">▼</div>
+    </div>
+    <div class="mod-body open" id="body-op">
+      <div class="hint"><b>Pitch Complet par Offre</b><p>Hook + Problème + Solution + Prix + Urgence + CTA. Prêt à poster ou envoyer en DM.</p></div>
+      <div class="ai-output visible" id="out-op" style="margin-top:0">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · OFFER PITCH</span><button class="copy-btn" onclick="copyOut('txt-op')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-op" style="color:var(--muted2);font-size:10.5px;font-family:var(--fm)">← Appuie sur une offre ci-dessus pour générer le pitch complet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE PITCH -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('cmp')">
+      <div class="mod-left">
+        <span class="mod-icon">⚖️</span>
+        <div class="mod-info">
+          <div class="mod-name">COMPARE PITCH</div>
+          <span class="mod-tag green">UPSELL</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-cmp">▼</div>
+    </div>
+    <div class="mod-body" id="body-cmp">
+      <div class="hint"><b>Comparaison 3 Offres</b><p>Montre la valeur de chaque palier. Pousse vers ELITE. Justifie l'upgrade.</p></div>
+      <button class="action-btn green" onclick="runModule('cmp',`SYSTEM: COMPARE_PITCH\n\nBusiness: MF Mentalité Footballeur\nOffres: FOUNDATION 47€ | SUPREME 98€ | ELITE 297€\n\nGénère un pitch de comparaison qui montre la valeur de chaque offre et pousse naturellement vers ELITE.\n\nFORMAT:\n[FOUNDATION 47€]\n→ Idéal pour: ...\n→ Ce que tu obtiens: ...\n\n[SUPREME 98€]\n→ Idéal pour: ...\n→ Ce que tu obtiens de plus: ...\n\n[ELITE 297€]\n→ Idéal pour: ...\n→ Ce que tu obtiens de plus: ...\n\n[CONCLUSION]\n→ Pourquoi choisir ELITE si tu es sérieux: ...\n\nRègle: honnête mais orienté upgrade, pas agressif.`)">⚖️ PITCH COMPARAISON</button>
+      <div class="ai-output" id="out-cmp">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · COMPARE</span><button class="copy-btn" onclick="copyOut('txt-cmp')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-cmp"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTION KILLER -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('obj')">
+      <div class="mod-left">
+        <span class="mod-icon">🛡️</span>
+        <div class="mod-info">
+          <div class="mod-name">OBJECTION KILLER</div>
+          <span class="mod-tag red">CLOSING</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-obj">▼</div>
+    </div>
+    <div class="mod-body" id="body-obj">
+      <div class="hint"><b>Réponses aux Objections</b><p>C'est trop cher / J'ai pas le temps / Je sais pas si ça marche. Réponses prêtes à copier.</p></div>
+      <button class="action-btn red" onclick="runModule('obj',`SYSTEM: OBJECTION_KILLER\n\nBusiness: MF Mentalité Footballeur\nOffres: FOUNDATION 47€ | SUPREME 98€ | ELITE 297€\n\nGénère des réponses claires et naturelles aux 6 objections principales.\n\n[OBJECTION: C'EST TROP CHER]\nRéponse DM: ...\n\n[OBJECTION: J'AI PAS LE TEMPS]\nRéponse DM: ...\n\n[OBJECTION: ÇA MARCHE VRAIMENT ?]\nRéponse DM: ...\n\n[OBJECTION: JE VAIS RÉFLÉCHIR]\nRéponse DM: ...\n\n[OBJECTION: J'ACHÈTE PLUS TARD]\nRéponse DM: ...\n\n[OBJECTION: JE SUIS DÉJÀ BON]\nRéponse DM: ...\n\nRègle: naturel, sans pression, basé sur la valeur réelle.`)">🛡️ TUER LES OBJECTIONS</button>
+      <div class="ai-output" id="out-obj">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · OBJECTIONS</span><button class="copy-btn" onclick="copyOut('txt-obj')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-obj"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PLAN ══ -->
+<div id="tab-plan" style="display:none">
+  <div class="sec-title">EXÉCUTION</div>
+
+  <!-- PLAN JOUR -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('pj')">
+      <div class="mod-left">
+        <span class="mod-icon">📋</span>
+        <div class="mod-info">
+          <div class="mod-name">PLAN JOUR</div>
+          <span class="mod-tag green">DAILY</span>
+        </div>
+      </div>
+      <div class="mod-chevron open" id="chev-pj">▼</div>
+    </div>
+    <div class="mod-body open" id="body-pj">
+      <div class="hint"><b>Plan d'Exécution Complet</b><p>Combien d'heures tu as aujourd'hui ? Le plan optimal est généré automatiquement.</p></div>
+      <div class="toggle-row">
+        <button class="toggle-btn" id="h2" onclick="selectHours(2)">2h</button>
+        <button class="toggle-btn" id="h4" onclick="selectHours(4)">4h</button>
+        <button class="toggle-btn active-fr" id="h6" onclick="selectHours(6)">6h</button>
+        <button class="toggle-btn" id="hf" onclick="selectHours('full')">FULL</button>
+      </div>
+      <button class="action-btn green" onclick="runPlanJour()">📋 GÉNÉRER PLAN DU JOUR</button>
+      <div class="ai-output" id="out-pj">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · PLAN JOUR</span><button class="copy-btn" onclick="copyOut('txt-pj')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-pj"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST JOUR -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('chk')">
+      <div class="mod-left">
+        <span class="mod-icon">✅</span>
+        <div class="mod-info">
+          <div class="mod-name">CHECKLIST JOUR</div>
+          <span class="mod-tag green">TRACK</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-chk">▼</div>
+    </div>
+    <div class="mod-body" id="body-chk">
+      <div id="checklist-items">
+        <div class="checklist-item" id="chk-1" onclick="toggleCheck('chk-1')">
+          <div class="check-box" id="box-chk-1"></div>
+          <div><div class="check-label">📹 Générer contenu</div><div class="check-sub">Scripts + hooks prêts</div></div>
+        </div>
+        <div class="checklist-item" id="chk-2" onclick="toggleCheck('chk-2')">
+          <div class="check-box" id="box-chk-2"></div>
+          <div><div class="check-label">📤 Poster les vidéos</div><div class="check-sub">TikTok + Reels + Shorts</div></div>
+        </div>
+        <div class="checklist-item" id="chk-3" onclick="toggleCheck('chk-3')">
+          <div class="check-box" id="box-chk-3"></div>
+          <div><div class="check-label">💬 Répondre aux DM</div><div class="check-sub">Qualifier et closer</div></div>
+        </div>
+        <div class="checklist-item" id="chk-4" onclick="toggleCheck('chk-4')">
+          <div class="check-box" id="box-chk-4"></div>
+          <div><div class="check-label">💰 Pousser une offre</div><div class="check-sub">Story urgence + DM blast</div></div>
+        </div>
+        <div class="checklist-item" id="chk-5" onclick="toggleCheck('chk-5')">
+          <div class="check-box" id="box-chk-5"></div>
+          <div><div class="check-label">📊 Analyser les stats</div><div class="check-sub">Vues + clics + ventes</div></div>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <button class="action-btn ghost" onclick="resetChecklist()" style="font-size:12px;padding:10px">↺ RESET CHECKLIST</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY STRATEGY -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('week')">
+      <div class="mod-left">
+        <span class="mod-icon">📅</span>
+        <div class="mod-info">
+          <div class="mod-name">WEEKLY STRATEGY</div>
+          <span class="mod-tag teal">7 JOURS</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-week">▼</div>
+    </div>
+    <div class="mod-body" id="body-week">
+      <div class="hint"><b>Plan 7 Jours Complet</b><p>Contenu + ventes + objectifs pour toute la semaine. Prêt à exécuter lundi matin.</p></div>
+      <div class="toggle-row">
+        <button class="toggle-btn active-g" id="wk-cont" onclick="selectWeekFocus('content')">CONTENT</button>
+        <button class="toggle-btn" id="wk-sales" onclick="selectWeekFocus('sales')">VENTES</button>
+        <button class="toggle-btn" id="wk-bal" onclick="selectWeekFocus('équilibré')">BALANCE</button>
+      </div>
+      <button class="action-btn teal" id="week-btn" onclick="runWeeklyStrategy()">📅 GÉNÉRER LA SEMAINE</button>
+      <div class="ai-output" id="out-week">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · WEEKLY</span><button class="copy-btn" onclick="copyOut('txt-week')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-week"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24H JOUEUR PRO -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('pro')">
+      <div class="mod-left">
+        <span class="mod-icon">🏆</span>
+        <div class="mod-info">
+          <div class="mod-name">24H JOUEUR PRO</div>
+          <span class="mod-tag gold">PRODUIT</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-pro">▼</div>
+    </div>
+    <div class="mod-body" id="body-pro">
+      <div class="hint"><b>Génère le Produit Complet</b><p>24h dans la vie d'un joueur pro. Entraînement + Mental + Nutrition + Récupération. Prêt à vendre.</p></div>
+      <button class="action-btn gold" onclick="run24hPro()">🏆 GÉNÉRER LE PRODUIT</button>
+      <div class="ai-output" id="out-pro">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · 24H JOUEUR PRO</span><button class="copy-btn" onclick="copyOut('txt-pro')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-pro"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROL LOOP -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('loop')">
+      <div class="mod-left">
+        <span class="mod-icon">🔁</span>
+        <div class="mod-info">
+          <div class="mod-name">CONTROL LOOP</div>
+          <span class="mod-tag green">DAILY</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-loop">▼</div>
+    </div>
+    <div class="mod-body" id="body-loop">
+      <div class="hint"><b>Track · Fix · Improve</b><p>Contrôle quotidien. Répétable chaque jour. 30 secondes max.</p></div>
+      <button class="action-btn green" onclick="runModule('loop',`SYSTEM: CONTROL_LOOP\n\nBusiness: MF Mentalité Footballeur\n\nFORMAT:\n[STATUS]\n→ ...\n\n[MAIN PROBLEM]\n→ ...\n\n[FIX]\n→ ...\n\n[NEXT ACTION]\n→ ...\n\nRègle: simple, rapide, répétable.`)">🔁 DAILY CHECK</button>
+      <div class="ai-output" id="out-loop">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · CONTROL LOOP</span><button class="copy-btn" onclick="copyOut('txt-loop')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-loop"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SYS ══ -->
+<div id="tab-sys" style="display:none">
+  <div class="sec-title">DIAGNOSTIC SYSTÈME</div>
+
+  <!-- PERFORMANCE BOOST -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('pb')">
+      <div class="mod-left">
+        <span class="mod-icon">⚡</span>
+        <div class="mod-info">
+          <div class="mod-name">PERFORMANCE BOOST</div>
+          <span class="mod-tag green">PERF</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-pb">▼</div>
+    </div>
+    <div class="mod-body" id="body-pb">
+      <div class="hint"><b>Améliorer les Résultats</b><p>Augmente l'efficacité. Réduit l'effort. Focus sur ce qui génère du résultat.</p></div>
+      <button class="action-btn green" onclick="runModule('pb',`SYSTEM: PERFORMANCE_BOOST\n\nBusiness: MF Mentalité Footballeur\n\nFORMAT:\n[WEAK POINT]\n→ ...\n\n[BOOST ACTION]\n→ ...\n\n[EXPECTED RESULT]\n→ ...\n\nRègle: focus impact, zéro actions inutiles.`)">⚡ BOOSTER PERF</button>
+      <div class="ai-output" id="out-pb">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · PERFORMANCE</span><button class="copy-btn" onclick="copyOut('txt-pb')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-pb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIT COMPLET -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('fcc')">
+      <div class="mod-left">
+        <span class="mod-icon">🏁</span>
+        <div class="mod-info">
+          <div class="mod-name">AUDIT COMPLET</div>
+          <span class="mod-tag red">AUDIT</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-fcc">▼</div>
+    </div>
+    <div class="mod-body" id="body-fcc">
+      <div class="hint"><b>Vérification Système</b><p>Détecte les problèmes. Vérifie la cohérence. Maintient la performance.</p></div>
+      <button class="action-btn red" onclick="runModule('fcc',`SYSTEM: FINAL_CONTROL_CHECK\n\nBusiness: MF Mentalité Footballeur\n\nFORMAT:\n[SYSTEM STATUS]\n→ ...\n\n[ISSUE DÉTECTÉ]\n→ ...\n\n[FIX]\n→ ...\n\n[CONFIRMATION]\n→ SYSTÈME: OK / ALERTE / CRITIQUE\n\nRègle: vérification simple, réponse claire.`)">🏁 AUDIT COMPLET</button>
+      <div class="ai-output" id="out-fcc">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · AUDIT</span><button class="copy-btn" onclick="copyOut('txt-fcc')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-fcc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMPT LIBRE -->
+  <div class="mod-card">
+    <div class="mod-header" onclick="toggleMod('free')">
+      <div class="mod-left">
+        <span class="mod-icon">✏️</span>
+        <div class="mod-info">
+          <div class="mod-name">PROMPT LIBRE</div>
+          <span class="mod-tag blue">CUSTOM</span>
+        </div>
+      </div>
+      <div class="mod-chevron" id="chev-free">▼</div>
+    </div>
+    <div class="mod-body" id="body-free">
+      <div class="hint"><b>Mode Libre</b><p>Écris n'importe quel prompt. ATLAS répond avec le contexte MF complet.</p></div>
+      <textarea class="custom-input" id="free-prompt" placeholder="Écris ton prompt ici...&#10;&#10;Ex: Analyse mon pricing et propose 3 améliorations."></textarea>
+      <div class="gap8"></div>
+      <button class="action-btn blue" id="free-btn" onclick="runFree()">✏️ ENVOYER</button>
+      <div class="ai-output" id="out-free">
+        <div class="ai-out-header"><span class="ai-out-label">🤖 ATLAS · FREE</span><button class="copy-btn" onclick="copyOut('txt-free')">COPIER</button></div>
+        <div class="ai-out-body" id="txt-free"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYS INFO -->
+  <div class="sys-table">
+    <div class="sec-title" style="margin-bottom:8px">SYSTÈME INFO</div>
+    <div class="sys-row"><span class="sys-key">VERSION</span><span class="sys-val" style="color:var(--green)">ATLAS v12</span></div>
+    <div class="sys-row"><span class="sys-key">MODÈLE</span><span class="sys-val" id="sysModel" style="color:var(--gold)">SONNET 4</span></div>
+    <div class="sys-row"><span class="sys-key">OFFRES</span><span class="sys-val" style="color:var(--white)">47€ · 98€ · 297€</span></div>
+    <div class="sys-row"><span class="sys-key">MODULES</span><span class="sys-val" style="color:var(--white)">19 actifs</span></div>
+    <div class="sys-row"><span class="sys-key">LANGUES</span><span class="sys-val" style="color:var(--white)">FR · EN · ES</span></div>
+    <div class="sys-row"><span class="sys-key">STATUS</span><span class="sys-val" style="color:var(--green)">● PRODUCTION READY</span></div>
+  </div>
+
+  <!-- ACCÈS CLIENT -->
+  <button class="action-btn ghost" onclick="window.location.href='index.html'" style="margin-bottom:9px">
+    🔗 ACCÉDER AU PROGRAMME CLIENT
+  </button>
+</div>
+
+</div><!-- /content -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bnav-btn active" id="bn-dashboard" onclick="setTab('dashboard')"><div class="bnav-icon">⚡</div>DASH</button>
+  <button class="bnav-btn" id="bn-content" onclick="setTab('content')"><div class="bnav-icon">🎬</div>CONT</button>
+  <button class="bnav-btn" id="bn-hooks" onclick="setTab('hooks')"><div class="bnav-icon">🔥</div>HOOKS</button>
+  <button class="bnav-btn" id="bn-sales" onclick="setTab('sales')"><div class="bnav-icon">💰</div>SALES</button>
+  <button class="bnav-btn" id="bn-offres" onclick="setTab('offres')"><div class="bnav-icon">🏆</div>OFFRES</button>
+  <button class="bnav-btn" id="bn-plan" onclick="setTab('plan')"><div class="bnav-icon">📋</div>PLAN</button>
+  <button class="bnav-btn" id="bn-sys" onclick="setTab('sys')"><div class="bnav-icon">⚙</div>SYS</button>
+</div>
+
+<!-- API MODAL -->
+<div class="overlay" id="apiModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-title">ATLAS · CONFIG</div>
+    <div class="modal-sub">Clé Anthropic API. Stockée localement sur ton appareil uniquement.</div>
+    <label class="modal-label">MODÈLE IA</label>
+    <div class="model-row">
+      <div class="model-opt active" id="m-sonnet" onclick="setModel('claude-sonnet-4-6','SONNET')">SONNET 4<br><span style="font-size:8px;opacity:.6">rapide / équilibré</span></div>
+      <div class="model-opt" id="m-opus" onclick="setModel('claude-opus-4-6','OPUS')">OPUS 4<br><span style="font-size:8px;opacity:.6">puissant / premium</span></div>
+    </div>
+    <label class="modal-label">CLÉ API</label>
+    <input type="password" class="modal-input" id="apiKeyInput" placeholder="sk-ant-api03-...">
+    <div class="modal-row">
+      <button class="modal-btn cancel" onclick="closeModal()">Annuler</button>
+      <button class="modal-btn confirm" onclick="saveKey()">✓ Confirmer</button>
+    </div>
+    <div class="modal-note">⚠ Clé stockée dans localStorage. Ne partage jamais ce fichier avec ta clé dedans. Active l'accès direct depuis console.anthropic.com → API Keys → Enable direct browser access.</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══ STATE ══
+let apiKey = localStorage.getItem('atlas_api_key') || '';
+let currentModel = localStorage.getItem('atlas_model') || 'claude-sonnet-4-6';
+let currentModelLabel = localStorage.getItem('atlas_model_label') || 'SONNET';
+let currentTab = 'dashboard';
+let selectedLang = 'fr';
+let selectedHookLang = 'fr';
+let selectedHookCat = 'peur';
+let selectedProspect = null;
+let selectedHours = 6;
+let selectedSFOffer = {name:'FOUNDATION',price:'47'};
+let selectedUpsellFrom = {from:'FOUNDATION',fromPrice:'47',to:'SUPREME',toPrice:'98'};
+let selectedWeekFocus = 'content';
+
+// ══ ATLAS OS v11 ══
+const ATLAS_OS = `Tu es ATLAS v12 — moteur autonome de production MF Mentalité Footballeur.
+
+BUSINESS: Coaching football digital international (TikTok, Instagram, YouTube Shorts).
+AUDIENCE: Footballeurs amateurs 15-25 ans. Motivés. Veulent progresser. Pas de temps à perdre.
+OFFRES:
+• FOUNDATION 47€ (ancien 27€) → débutants, volume, premier pas
+• SUPREME 98€ (ancien 48€) → transformation complète, cœur de cible
+• ELITE 297€ (ancien 147€) → coaching premium, résultats garantis
+
+RÈGLE CONTENU VIRAUX:
+1. Hook = arrêter le scroll dans 0.5 seconde
+2. Crée FRUSTRATION ou AMBITION dans les 3 premières secondes
+3. Montre le problème que le joueur RECONNAÎT
+4. Donne UNE solution partielle (garde la suite pour l'offre)
+5. CTA clair vers lien bio ou DM
+
+LANGUES (adaptation culturelle, pas traduction):
+• FR = ton brutal/direct, challenge l'ego, vocabulaire terrain
+• EN = storytelling inspirant, aspiration, from nobody to somebody
+• ES = passion/émotion, famille, honneur, désir intense de progresser
+
+ORDRE DE PRIORITÉ: ARGENT → CONVERSION → ATTENTION → OPTIMISATION
+
+VALIDATION OBLIGATOIRE — chaque output doit:
+✓ Pouvoir générer une vente directe
+✓ Arrêter le scroll (hook agressif)
+✓ Être filmé avec un téléphone en 5 minutes
+✓ Pousser vers une offre précise
+✓ Être meilleur que 90% des créateurs
+
+FORMAT: Structuré, court, mobile, actionnable immédiat. ZÉRO blabla. ZÉRO motivation vide.`;
+
+// ══ INIT ══
+window.onload = () => {
+  if(apiKey){
+    document.getElementById('apiBtn').classList.add('set');
+    document.getElementById('apiBtn').textContent = '✓ API';
+  }
+  document.getElementById('modelBtn').textContent = '⚡ ' + currentModelLabel;
+  document.getElementById('sysModel').textContent = currentModelLabel + ' 4';
+  updateModelUI();
+  loadChecklist();
+  // Ensure key modules are open on load (don't toggle, just open)
+  ['mmc','vf','fc','pj','hg'].forEach(id => {
+    const body = document.getElementById('body-'+id);
+    const chev = document.getElementById('chev-'+id);
+    if(body && !body.classList.contains('open')){ body.classList.add('open'); }
+    if(chev && !chev.classList.contains('open')){ chev.classList.add('open'); }
+  });
+};
+
+// ══ TABS ══
+const TABS = ['dashboard','content','hooks','sales','offres','plan','sys'];
+function setTab(tab){
+  TABS.forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-pill').forEach((p,i) => {
+    p.classList.toggle('active', TABS[i]===tab);
+  });
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  const bn = document.getElementById('bn-'+tab);
+  if(bn) bn.classList.add('active');
+  currentTab = tab;
+  document.getElementById('mainContent').scrollTop = 0;
+}
+
+// ══ MODULE ACCORDION ══
+function toggleMod(id){
+  const body = document.getElementById('body-'+id);
+  const chev = document.getElementById('chev-'+id);
+  if(!body) return;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if(chev) chev.classList.toggle('open', !isOpen);
+}
+
+// ══ API KEY ══
+function openModal(){ document.getElementById('apiModal').classList.add('show'); document.getElementById('apiKeyInput').value = apiKey; }
+function closeModal(){ document.getElementById('apiModal').classList.remove('show'); }
+function saveKey(){
+  const k = document.getElementById('apiKeyInput').value.trim();
+  if(!k){ showToast('⚠ Clé vide !'); return; }
+  apiKey = k;
+  localStorage.setItem('atlas_api_key', k);
+  document.getElementById('apiBtn').classList.add('set');
+  document.getElementById('apiBtn').textContent = '✓ API';
+  closeModal();
+  showToast('✓ Clé API sauvegardée');
+}
+function setModel(model, label){
+  currentModel = model; currentModelLabel = label;
+  localStorage.setItem('atlas_model', model);
+  localStorage.setItem('atlas_model_label', label);
+  updateModelUI();
+}
+function updateModelUI(){
+  document.getElementById('modelBtn').textContent = '⚡ ' + currentModelLabel;
+  document.getElementById('sysModel').textContent = currentModelLabel + ' 4';
+  ['sonnet','opus'].forEach(m => {
+    document.getElementById('m-'+m)?.classList.remove('active');
+  });
+  if(currentModel.includes('opus')) document.getElementById('m-opus')?.classList.add('active');
+  else document.getElementById('m-sonnet')?.classList.add('active');
+}
+function cycleModel(){
+  if(currentModel.includes('sonnet')) setModel('claude-opus-4-6','OPUS');
+  else setModel('claude-sonnet-4-6','SONNET');
+  showToast('⚡ Modèle: ' + currentModelLabel);
+}
+
+// ══ CORE AI CALL ══
+async function callAI(prompt, outId, txtId, btn){
+  if(!apiKey){ showToast('⚠ Configure ta clé API'); openModal(); return; }
+  const out = document.getElementById(outId);
+  const txt = document.getElementById(txtId);
+  if(!out || !txt) return;
+  out.classList.add('visible');
+  txt.innerHTML = `<div class="thinking">🤖 ATLAS génère<div class="thinking-dots"><span>●</span><span>●</span><span>●</span></div></div>`;
+  if(btn){ btn.disabled = true; btn.textContent = '⏳ Génération...'; }
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:currentModel,max_tokens:1800,system:ATLAS_OS,messages:[{role:'user',content:prompt}]})
+    });
+    const data = await res.json();
+    if(data.error){ txt.textContent = '⚠ ' + data.error.message; }
+    else { txt.textContent = data.content?.[0]?.text || '⚠ Réponse vide'; }
+  } catch(e){
+    txt.textContent = '⚠ Erreur réseau. Vérifie ta clé et l\'accès navigateur direct.';
+  }
+  if(btn){ btn.disabled = false; btn.textContent = btn.getAttribute('data-label') || btn.textContent; }
+}
+
+// Store original button labels — run after DOM ready
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.action-btn').forEach(b => b.setAttribute('data-label', b.textContent.trim()));
+});
+
+// ══ GENERIC MODULE ══
+function runModule(id, prompt){
+  const btn = document.querySelector(`#body-${id} .action-btn`);
+  callAI(prompt, 'out-'+id, 'txt-'+id, btn);
+}
+
+// ══ VIDEO FACTORY ══
+function selectLang(l){
+  selectedLang = l;
+  ['fr','en','es'].forEach(x => {
+    const el = document.getElementById('lang-'+x);
+    if(el) el.className = 'toggle-btn' + (x===l ? ' active-'+(x==='fr'?'fr':x==='en'?'en':'es') : '');
+  });
+}
+function runVideoFactory(){
+  const theme = document.getElementById('vf-theme').value.trim() || 'mentalité footballeur';
+  const langMap = {fr:'français (ton brutal, direct, vocabulaire terrain)',en:'anglais (storytelling, aspiration)',es:'espagnol (passion, émotion, famille)'};
+  const prompt = `SYSTÈME: VIDEO_FACTORY · 6 SCRIPTS COMPLETS\nLangue: ${langMap[selectedLang]}\nThème: ${theme}\n\nGénère 6 vidéos TikTok/Reels complètes.\n\nPour chaque vidéo:\n[VIDÉO X — TITRE]\nHOOK (0-3 sec): ...\nSCRIPT (30-60 sec): ...\nTEXTE ÉCRAN: ...\nCTA: ...\n\nRègle: chaque hook différent, chaque CTA vers une offre différente (FOUNDATION/SUPREME/ELITE). Prêts à filmer maintenant.`;
+  const btn = document.getElementById('vf-btn');
+  callAI(prompt, 'out-vf', 'txt-vf', btn);
+}
+
+// ══ STORY FLASH ══
+function selectSFOffer(name, price){
+  selectedSFOffer = {name, price};
+  ['sf-off-f','sf-off-s','sf-off-e'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.className = 'toggle-btn';
+  });
+  const map = {FOUNDATION:'sf-off-f',SUPREME:'sf-off-s',ELITE:'sf-off-e'};
+  const btn = document.getElementById(map[name]);
+  if(btn) btn.className = 'toggle-btn active-g';
+}
+function runStoryFlash(){
+  const prompt = `SYSTÈME: STORY_FLASH\nOffre: ${selectedSFOffer.name} ${selectedSFOffer.price}€\n\nGénère une séquence story Instagram/TikTok de 5 slides pour vendre ${selectedSFOffer.name}.\n\n[SLIDE 1 — HOOK]\nTexte: ...\nVisuel: ...\n\n[SLIDE 2 — PROBLÈME]\nTexte: ...\nVisuel: ...\n\n[SLIDE 3 — SOLUTION]\nTexte: ...\nVisuel: ...\n\n[SLIDE 4 — PREUVE]\nTexte: ...\nVisuel: ...\n\n[SLIDE 5 — CTA]\nTexte: ...\nAction: ...\nPrix: ${selectedSFOffer.price}€\n\nRègle: chaque slide 1-2 lignes max. Direct. Urgent. Impactant.`;
+  const btn = document.getElementById('sf-btn');
+  callAI(prompt, 'out-sf', 'txt-sf', btn);
+}
+
+// ══ CAPTIONS ══
+function runCaptions(){
+  const theme = document.getElementById('cap-theme').value.trim() || 'mentalité footballeur';
+  const prompt = `SYSTÈME: CAPTIONS_ENGINE\nThème: ${theme}\n\nGénère captions et hashtags pour FR, EN, ES.\n\n[FR]\nCaption courte (2-3 lignes): ...\nCaption longue (5-7 lignes): ...\nHashtags (12): ...\nRéponse commentaire type: ...\n\n[EN]\nCaption courte: ...\nHashtags (12): ...\n\n[ES]\nCaption courte: ...\nHashtags (12): ...\n\nRègle: chaque caption doit se terminer par un CTA vers l'offre. Ton direct. Pas de blabla.`;
+  callAI(prompt, 'out-cap', 'txt-cap', document.querySelector('#body-cap .action-btn'));
+}
+
+// ══ CONTENT OPTIMIZER ══
+function runOptimizer(){
+  const txt = document.getElementById('opt-input').value.trim();
+  if(!txt){ showToast('Colle un texte à optimiser'); return; }
+  const prompt = `SYSTÈME: CONTENT_OPTIMIZER\nContenu original: "${txt}"\n\nAméliore ce contenu en 3 versions:\n\n[VERSION 1 — PLUS VIRAL]\n...\n\n[VERSION 2 — PLUS VENDEUR]\n...\n\n[VERSION 3 — PLUS SIMPLE / MOBILE]\n...\n\n[POURQUOI C'EST MEILLEUR]\n→ ...\n\nRègle: garde l'essentiel, supprime le superflu, amplifie l'émotion.`;
+  callAI(prompt, 'out-opt', 'txt-opt', document.getElementById('opt-btn'));
+}
+
+// ══ HOOK GEN ══
+function selectHookLang(l){
+  selectedHookLang = l;
+  ['fr','en','es'].forEach(x => {
+    const el = document.getElementById('hl-'+x);
+    if(el) el.className = 'toggle-btn' + (x===l ? ' active-'+(x==='fr'?'fr':x==='en'?'en':'es') : '');
+  });
+}
+function selectHookCat(cat){
+  selectedHookCat = cat;
+  const idMap = {peur:'hc-peu',ego:'hc-ego',ambition:'hc-amb',curiosité:'hc-cur'};
+  Object.values(idMap).forEach(id => document.getElementById(id)?.classList.remove('active'));
+  document.getElementById(idMap[cat])?.classList.add('active');
+}
+function runHookGen(){
+  const theme = document.getElementById('hg-theme').value.trim() || 'football';
+  const langMap = {fr:'FRANÇAIS (brutal, direct, ego challenge)',en:'ANGLAIS (aspiration, storytelling)',es:'ESPAGNOL (passion, émotion)'};
+  const prompt = `SYSTÈME: HOOK_GENERATOR\nCatégorie: ${selectedHookCat.toUpperCase()}\nLangue: ${langMap[selectedHookLang]}\nThème: ${theme}\n\nGénère 10 hooks différents optimisés pour TikTok/Reels/Shorts.\n\nPour chaque hook:\n[HOOK X]\nTexte: ...\nPourquoi ça marche: ...\n\nRègle: chaque hook doit stopper le scroll en moins de 2 secondes. Pas de hook générique. Pas de cliché. Agressif, précis, unique.`;
+  callAI(prompt, 'out-hg', 'txt-hg', document.getElementById('hg-btn'));
+}
+
+// ══ VIRAL REWRITER ══
+function runViralRewriter(){
+  const txt = document.getElementById('vr-input').value.trim();
+  if(!txt){ showToast('Colle un hook à réécrire'); return; }
+  const prompt = `SYSTÈME: VIRAL_REWRITER\nHook original: "${txt}"\n\nRécris ce hook en 5 versions virales:\n\n[VERSION 1 — CHOC]\n...\n\n[VERSION 2 — CURIOSITÉ]\n...\n\n[VERSION 3 — EGO]\n...\n\n[VERSION 4 — PEUR]\n...\n\n[VERSION 5 — AMBITION]\n...\n\n[ANALYSE ORIGINAL]\n→ Ce qui ne marchait pas: ...\n→ Ce qu'on a changé: ...\n\nRègle: aucune version générique. Chaque version doit être 10x plus percutante.`;
+  callAI(prompt, 'out-vr', 'txt-vr', document.getElementById('vr-btn'));
+}
+
+// ══ A/B TEST ══
+function runABTest(){
+  const a = document.getElementById('abt-a').value.trim();
+  const b = document.getElementById('abt-b').value.trim();
+  if(!a||!b){ showToast('Entre les 2 hooks'); return; }
+  const prompt = `SYSTÈME: AB_TEST_HOOKS\nHook A: "${a}"\nHook B: "${b}"\n\n[GAGNANT]\n→ Hook A ou B: ...\n→ Score de confiance: .../10\n\n[ANALYSE HOOK A]\n→ Forces: ...\n→ Faiblesses: ...\n→ Score: .../10\n\n[ANALYSE HOOK B]\n→ Forces: ...\n→ Faiblesses: ...\n→ Score: .../10\n\n[HOOK OPTIMISÉ FINAL]\n→ (Combine le meilleur des deux): ...\n\nRègle: analyse précise, verdict clair.`;
+  callAI(prompt, 'out-abt', 'txt-abt', document.getElementById('abt-btn'));
+}
+
+// ══ FAST CASH ══
+function runFastCash(){
+  const prompt = `SYSTÈME: FAST_CASH_ENGINE\n\nObjectif: générer des ventes pour MF Mentalité Footballeur dans les 2 prochaines heures.\n\nFORMAT OBLIGATOIRE:\n[ACTION 1 — STORY URGENCE]\nTexte exact à publier: ...\nVisuel: ...\nOffre à pousser: ...\nDurée: maintenant\n\n[ACTION 2 — DM BLAST]\nMessage exact à envoyer: ...\nÀ qui: (tes derniers abonnés / ceux qui ont commenté)\nOffre à proposer: ...\n\n[ACTION 3 — POST FLASH PROMO]\nHook: ...\nOffre: ...\nCTA exact: ...\nUrgence: ...\n\n[OBJECTIF RÉALISTE]\n→ X€ en 2h\n→ Offre prioritaire: ...\n→ Nombre de messages à envoyer: ...\n\nRègle: scripts prêts à copier-coller. Zéro improvisation.`;
+  callAI(prompt, 'out-fc', 'txt-fc', document.querySelector('#body-fc .action-btn'));
+}
+
+// ══ DM CLOSER ══
+function selectProspect(type){
+  selectedProspect = type;
+  document.querySelectorAll('.prospect-btn').forEach(b => b.classList.remove('active'));
+  const map = {debutant:'p-deb',motivé:'p-mot',déterminé:'p-det'};
+  document.getElementById(map[type])?.classList.add('active');
+}
+function runDMCloser(){
+  if(!selectedProspect){ showToast('Sélectionne un type de prospect'); return; }
+  const offerMap = {debutant:'FOUNDATION 47€',motivé:'SUPREME 98€',déterminé:'ELITE 297€'};
+  const offer = offerMap[selectedProspect];
+  const prompt = `SYSTÈME: DM_CLOSER\nType prospect: ${selectedProspect.toUpperCase()}\nOffre cible: ${offer}\n\nGénère un flow DM complet en 5 étapes pour closer ce prospect.\n\n[ÉTAPE 1 — CONNEXION]\nMessage d'ouverture (naturel, pas vendeur): ...\n\n[ÉTAPE 2 — QUALIFICATION]\nQuestion clé (identifier le vrai problème): ...\n\n[ÉTAPE 3 — IDENTIFIER LE PROBLÈME]\nMessage basé sur la réponse attendue: ...\n\n[ÉTAPE 4 — SOLUTION PARTIELLE]\nDonne de la valeur gratuite + crée l'envie: ...\n\n[ÉTAPE 5 — OFFRE]\nPitch naturel de ${offer}: ...\nLien/action: → lien en bio\n\n[SI OBJECTION PRIX]\n→ Réponse: ...\n\n[SI PAS DE RÉPONSE APRÈS 24H]\n→ Follow-up: ...\n\nRègle: naturel, conversationnel, basé sur la valeur. Pas de pression.`;
+  callAI(prompt, 'out-dm', 'txt-dm', document.querySelector('#body-dm .action-btn'));
+}
+
+// ══ UPSELL MACHINE ══
+function selectUpsell(from, fromPrice, to, toPrice){
+  selectedUpsellFrom = {from, fromPrice, to, toPrice};
+  document.getElementById('ups-from-f').className = 'toggle-btn';
+  document.getElementById('ups-from-s').className = 'toggle-btn';
+  if(from === 'FOUNDATION') document.getElementById('ups-from-f').className = 'toggle-btn active-g';
+  else document.getElementById('ups-from-s').className = 'toggle-btn active-g';
+}
+function runUpsell(){
+  const {from, fromPrice, to, toPrice} = selectedUpsellFrom;
+  const prompt = `SYSTÈME: UPSELL_MACHINE\nClient actuel: ${from} ${fromPrice}€\nUpgrade vers: ${to} ${toPrice}€\nDifférence de prix: ${toPrice - fromPrice}€\n\nGénère un script DM pour convaincre un client ${from} de passer à ${to}.\n\n[TIMING]\n→ Quand envoyer ce message: ...\n\n[MESSAGE UPSELL]\n(Message complet prêt à copier)\n...\n\n[ARGUMENT CLÉ]\n→ La vraie raison de changer: ...\n\n[OBJECTION PRIX]\n→ Réponse à "c'est cher": ...\n\n[OFFRE TRANSITION]\n→ Si le client hésite, proposition intermédiaire: ...\n\n[CTA FINAL]\n→ Action exacte + lien: ...\n\nRègle: ne pas dévaloriser ${from}. Vendre le gain réel de ${to}.`;
+  callAI(prompt, 'out-ups', 'txt-ups', document.getElementById('ups-btn'));
+}
+
+// ══ OFFER PITCH ══
+function runOfferPitch(offer, price, target, oldPrice){
+  const body = document.getElementById('body-op');
+  const chev = document.getElementById('chev-op');
+  if(!body.classList.contains('open')){ body.classList.add('open'); if(chev) chev.classList.add('open'); }
+  const prompt = `SYSTÈME: OFFER_PITCH\nOffre: ${offer}\nPrix: ${price}€ (ancien prix: ${oldPrice}€)\nCible: ${target}\n\nGénère le pitch de vente COMPLET pour cette offre.\n\nFORMAT:\n[HOOK]\n→ 1 phrase qui arrête le scroll + crée le désir immédiat\n\n[PROBLÈME]\n→ Douleur exacte de la cible (en 2-3 phrases)\n\n[SOLUTION]\n→ Ce que contient l'offre (5 points concrets et mesurables)\n\n[PREUVE]\n→ Résultat concret attendu en X jours/semaines\n\n[PRIX]\n→ Ancrage: "Normalement ${oldPrice}€, aujourd'hui seulement ${price}€"\n→ Justification: pourquoi cette valeur est 10x le prix\n\n[URGENCE]\n→ Raison précise de décider MAINTENANT (pas générique)\n\n[CTA]\n→ Action exacte + où aller\n\nRègle: direct, émotionnel, concret. Aucun mot vague.`;
+  callAI(prompt, 'out-op', 'txt-op', null);
+  showToast('Génération pitch ' + offer + '...');
+}
+
+// ══ PLAN JOUR ══
+function selectHours(h){
+  selectedHours = h;
+  ['h2','h4','h6','hf'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.className = 'toggle-btn';
+  });
+  const map = {2:'h2',4:'h4',6:'h6','full':'hf'};
+  const btn = document.getElementById(map[h]);
+  if(btn) btn.className = 'toggle-btn active-fr';
+}
+function runPlanJour(){
+  const h = selectedHours === 'full' ? 'journée complète (8h+)' : selectedHours + ' heures disponibles';
+  const prompt = `SYSTÈME: PLAN_JOUR\nDisponibilité: ${h}\n\nGénère le plan d'exécution optimal pour aujourd'hui pour MF Mentalité Footballeur.\n\nFORMAT:\n[MATIN]\n→ Tâche 1: ... (durée)\n→ Tâche 2: ... (durée)\n\n[APRÈS-MIDI]\n→ Tâche 1: ... (durée)\n→ Tâche 2: ... (durée)\n\n[SOIR]\n→ Tâche 1: ... (durée)\n\n[OBJECTIFS DU JOUR]\n→ Vidéos: X\n→ DM envoyés: X\n→ Ventes ciblées: X€\n→ Offre à pousser: ...\n\n[RÈGLE DU JOUR]\n→ ...\n\n[LA JOURNÉE EST RÉUSSIE SI]\n→ ...\n\nRègle: réaliste selon le temps disponible, focus revenus + content, rien d'inutile.`;
+  callAI(prompt, 'out-pj', 'txt-pj', document.querySelector('#body-pj .action-btn'));
+}
+
+// ══ CHECKLIST ══
+function toggleCheck(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const isDone = el.classList.toggle('done');
+  const box = document.getElementById('box-'+id);
+  if(box) box.textContent = isDone ? '✓' : '';
+  saveChecklist();
+}
+function saveChecklist(){
+  const state = {};
+  ['chk-1','chk-2','chk-3','chk-4','chk-5'].forEach(id => {
+    state[id] = document.getElementById(id)?.classList.contains('done') || false;
+  });
+  try { localStorage.setItem('atlas_checklist_'+today(), JSON.stringify(state)); } catch(e){}
+}
+function loadChecklist(){
+  try {
+    const state = JSON.parse(localStorage.getItem('atlas_checklist_'+today()) || '{}');
+    Object.keys(state).forEach(id => {
+      if(state[id]){
+        document.getElementById(id)?.classList.add('done');
+        const box = document.getElementById('box-'+id);
+        if(box) box.textContent = '✓';
+      }
+    });
+  } catch(e){}
+}
+function resetChecklist(){
+  ['chk-1','chk-2','chk-3','chk-4','chk-5'].forEach(id => {
+    document.getElementById(id)?.classList.remove('done');
+    const box = document.getElementById('box-'+id);
+    if(box) box.textContent = '';
+  });
+  try { localStorage.removeItem('atlas_checklist_'+today()); } catch(e){}
+  showToast('Checklist remise à zéro');
+}
+function today(){ return new Date().toISOString().slice(0,10); }
+
+// ══ WEEKLY STRATEGY ══
+function selectWeekFocus(focus){
+  selectedWeekFocus = focus;
+  ['cont','sales','bal'].forEach(k => {
+    const el = document.getElementById('wk-'+k);
+    if(el) el.className = 'toggle-btn';
+  });
+  const map = {content:'cont',sales:'sales',équilibré:'bal'};
+  const active = document.getElementById('wk-'+map[focus]);
+  if(active) active.className = 'toggle-btn active-g';
+}
+function runWeeklyStrategy(){
+  const prompt = `SYSTÈME: WEEKLY_STRATEGY\nFocus de la semaine: ${selectedWeekFocus.toUpperCase()}\n\nGénère un plan de 7 jours complet pour MF Mentalité Footballeur.\n\n[LUNDI]\n→ Contenu: ...\n→ Action vente: ...\n→ Offre à pousser: ...\n\n[MARDI]\n→ Contenu: ...\n→ Action vente: ...\n\n[MERCREDI]\n→ Contenu: ...\n→ Action vente: ...\n\n[JEUDI]\n→ Contenu: ...\n→ Action vente: ...\n\n[VENDREDI]\n→ Contenu: ...\n→ Action vente: ...\n\n[SAMEDI]\n→ Contenu: ...\n→ Action vente: ...\n\n[DIMANCHE]\n→ Récap + préparation semaine suivante\n\n[OBJECTIFS SEMAINE]\n→ Vidéos totales: X\n→ Revenus ciblés: X€\n→ Offre principale: ...\n\nRègle: plan réaliste et répétable. Rien qui prend + de 3h par jour.`;
+  callAI(prompt, 'out-week', 'txt-week', document.getElementById('week-btn'));
+}
+
+// ══ 24H JOUEUR PRO ══
+function run24hPro(){
+  const prompt = `SYSTÈME: PRODUCT_24H_JOUEUR_PRO\n\nGénère le produit complet "24H dans la vie d'un joueur pro" à vendre dans l'offre SUPREME ou ELITE.\n\n[RÉVEIL — 6h00]\nRoutine mentale: ...\n\n[ACTIVATION — 7h00]\nProtocole physique: ...\n\n[NUTRITION — REPAS 1]\n→ Recette: ...\n\n[TECHNIQUE — 9h-11h]\nExercices:\n1. ...\n2. ...\n3. ...\n\n[MENTAL — 11h]\nExercice mental: ...\n\n[RÉCUPÉRATION — 13h]\nProtocole: ...\n\n[ÉTUDE VIDÉO — 15h]\nComment analyser son propre jeu: ...\n\n[ENTRAÎNEMENT SOIR — 17h-19h]\nSession complète: ...\n\n[RÉCUPÉRATION NOCTURNE]\nSommeil + récupération: ...\n\n[RÉSULTATS EN 30 JOURS]\n→ Physique: ...\n→ Technique: ...\n→ Mental: ...\n\nRègle: contenu concret, applicable par un joueur amateur sérieux.`;
+  callAI(prompt, 'out-pro', 'txt-pro', document.querySelector('#body-pro .action-btn'));
+}
+
+// ══ DECISION MAKER ══
+function runDecision(){
+  const dec = document.getElementById('dec-input').value.trim();
+  if(!dec){ showToast('Entre ta décision'); return; }
+  const prompt = `SYSTÈME: DECISION_MAKER\nBusiness: MF Mentalité Footballeur\nDécision: "${dec}"\n\nFORMAT:\n[VERDICT]\n→ OUI / NON / ATTENDRE\n\n[POURQUOI]\n→ ...\n\n[RISQUE SI TU AGIS]\n→ ...\n\n[RISQUE SI TU N'AGIS PAS]\n→ ...\n\n[ACTION EXACTE]\n→ Ce que tu fais maintenant: ...\n\nRègle: décision tranchée. Pas de "ça dépend". Prend position.`;
+  callAI(prompt, 'out-dec', 'txt-dec', document.querySelector('#body-dec .action-btn'));
+}
+
+// ══ FREE PROMPT ══
+function runFree(){
+  const p = document.getElementById('free-prompt').value.trim();
+  if(!p){ showToast('Entre un prompt'); return; }
+  callAI(p, 'out-free', 'txt-free', document.getElementById('free-btn'));
+}
+
+// ══ COPY ══
+function copyOut(id){
+  const txt = document.getElementById(id)?.textContent || '';
+  if(!txt || txt.includes('ATLAS génère') || txt.includes('← Appuie')){ showToast('Rien à copier'); return; }
+  navigator.clipboard.writeText(txt).then(() => showToast('✓ Copié !')).catch(() => showToast('⚠ Copie manuelle'));
+}
+
+// ══ TOAST ══
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
